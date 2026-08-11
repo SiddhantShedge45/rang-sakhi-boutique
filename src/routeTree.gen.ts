@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlouseStitchingRouteImport } from './routes/blouse-stitching'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as GoanDressesRouteImport } from './routes/goan-dresses'
+import { Route as OrderSuccessRouteImport } from './routes/order-success'
+import { Route as RangSakhiRouteImport } from './routes/rang-sakhi'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlouseStitchingRoute = BlouseStitchingRouteImport.update({
+  id: '/blouse-stitching',
+  path: '/blouse-stitching',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GoanDressesRoute = GoanDressesRouteImport.update({
+  id: '/goan-dresses',
+  path: '/goan-dresses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderSuccessRoute = OrderSuccessRouteImport.update({
+  id: '/order-success',
+  path: '/order-success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RangSakhiRoute = RangSakhiRouteImport.update({
+  id: '/rang-sakhi',
+  path: '/rang-sakhi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blouse-stitching': typeof BlouseStitchingRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
+  '/goan-dresses': typeof GoanDressesRoute
+  '/order-success': typeof OrderSuccessRoute
+  '/rang-sakhi': typeof RangSakhiRoute
+  '/shop': typeof ShopRoute
+  '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blouse-stitching': typeof BlouseStitchingRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
+  '/goan-dresses': typeof GoanDressesRoute
+  '/order-success': typeof OrderSuccessRoute
+  '/rang-sakhi': typeof RangSakhiRoute
+  '/shop': typeof ShopRoute
+  '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blouse-stitching': typeof BlouseStitchingRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
+  '/goan-dresses': typeof GoanDressesRoute
+  '/order-success': typeof OrderSuccessRoute
+  '/rang-sakhi': typeof RangSakhiRoute
+  '/shop': typeof ShopRoute
+  '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/blouse-stitching'
+    | '/cart'
+    | '/checkout'
+    | '/goan-dresses'
+    | '/order-success'
+    | '/rang-sakhi'
+    | '/shop'
+    | '/product/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/blouse-stitching'
+    | '/cart'
+    | '/checkout'
+    | '/goan-dresses'
+    | '/order-success'
+    | '/rang-sakhi'
+    | '/shop'
+    | '/product/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/blouse-stitching'
+    | '/cart'
+    | '/checkout'
+    | '/goan-dresses'
+    | '/order-success'
+    | '/rang-sakhi'
+    | '/shop'
+    | '/product/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlouseStitchingRoute: typeof BlouseStitchingRoute
+  CartRoute: typeof CartRoute
+  CheckoutRoute: typeof CheckoutRoute
+  GoanDressesRoute: typeof GoanDressesRoute
+  OrderSuccessRoute: typeof OrderSuccessRoute
+  RangSakhiRoute: typeof RangSakhiRoute
+  ShopRoute: typeof ShopRoute
+  ProductSlugRoute: typeof ProductSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +156,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blouse-stitching': {
+      id: '/blouse-stitching'
+      path: '/blouse-stitching'
+      fullPath: '/blouse-stitching'
+      preLoaderRoute: typeof BlouseStitchingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/goan-dresses': {
+      id: '/goan-dresses'
+      path: '/goan-dresses'
+      fullPath: '/goan-dresses'
+      preLoaderRoute: typeof GoanDressesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-success': {
+      id: '/order-success'
+      path: '/order-success'
+      fullPath: '/order-success'
+      preLoaderRoute: typeof OrderSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rang-sakhi': {
+      id: '/rang-sakhi'
+      path: '/rang-sakhi'
+      fullPath: '/rang-sakhi'
+      preLoaderRoute: typeof RangSakhiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlouseStitchingRoute: BlouseStitchingRoute,
+  CartRoute: CartRoute,
+  CheckoutRoute: CheckoutRoute,
+  GoanDressesRoute: GoanDressesRoute,
+  OrderSuccessRoute: OrderSuccessRoute,
+  RangSakhiRoute: RangSakhiRoute,
+  ShopRoute: ShopRoute,
+  ProductSlugRoute: ProductSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

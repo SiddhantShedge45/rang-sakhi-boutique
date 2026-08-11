@@ -16,13 +16,19 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        whatsapp: "bg-whatsapp text-whatsapp-foreground shadow hover:bg-whatsapp/90",
+        gold: "bg-gold text-gold-foreground shadow hover:bg-gold/90",
+        hero: "bg-primary text-primary-foreground shadow-lift hover:bg-primary/90",
+        outlineGold: "border border-gold/70 bg-background text-primary hover:bg-accent",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
-        icon: "h-9 w-9",
+        default: "h-11 px-4 py-2",
+        sm: "h-9 rounded-md px-3 text-xs",
+        lg: "h-12 rounded-lg px-6 text-base",
+        xl: "h-14 rounded-xl px-8 text-base",
+        icon: "h-11 w-11",
       },
+
     },
     defaultVariants: {
       variant: "default",
