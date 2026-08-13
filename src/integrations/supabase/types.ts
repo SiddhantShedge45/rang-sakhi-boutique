@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_settings: {
+        Row: {
+          business_email: string
+          business_name: string
+          business_phone: string
+          delivery_charge: number
+          free_delivery_above: number
+          id: boolean
+          instagram_url: string
+          updated_at: string
+          upi_id: string
+          upi_qr_url: string | null
+          whatsapp_number: string
+        }
+        Insert: {
+          business_email?: string
+          business_name?: string
+          business_phone?: string
+          delivery_charge?: number
+          free_delivery_above?: number
+          id?: boolean
+          instagram_url?: string
+          updated_at?: string
+          upi_id?: string
+          upi_qr_url?: string | null
+          whatsapp_number?: string
+        }
+        Update: {
+          business_email?: string
+          business_name?: string
+          business_phone?: string
+          delivery_charge?: number
+          free_delivery_above?: number
+          id?: boolean
+          instagram_url?: string
+          updated_at?: string
+          upi_id?: string
+          upi_qr_url?: string | null
+          whatsapp_number?: string
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -116,9 +158,13 @@ export type Database = {
           pincode: string
           razorpay_order_id: string | null
           razorpay_payment_id: string | null
+          source: string
           state: string
           subtotal: number
           total: number
+          updated_at: string
+          upi_reference: string | null
+          user_id: string | null
         }
         Insert: {
           address: string
@@ -137,9 +183,13 @@ export type Database = {
           pincode: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
+          source?: string
           state: string
           subtotal: number
           total: number
+          updated_at?: string
+          upi_reference?: string | null
+          user_id?: string | null
         }
         Update: {
           address?: string
@@ -158,11 +208,59 @@ export type Database = {
           pincode?: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
+          source?: string
           state?: string
           subtotal?: number
           total?: number
+          updated_at?: string
+          upi_reference?: string | null
+          user_id?: string | null
         }
         Relationships: []
+      }
+      payment_transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          order_id: string
+          provider: string
+          raw: Json | null
+          reference: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          order_id: string
+          provider: string
+          raw?: Json | null
+          reference?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          order_id?: string
+          provider?: string
+          raw?: Json | null
+          reference?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_transactions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       products: {
         Row: {
@@ -226,15 +324,81 @@ export type Database = {
           },
         ]
       }
+      profiles: {
+        Row: {
+          address: string
+          city: string
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          phone: string
+          pincode: string
+          state: string
+          updated_at: string
+        }
+        Insert: {
+          address?: string
+          city?: string
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id: string
+          phone?: string
+          pincode?: string
+          state?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          city?: string
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          phone?: string
+          pincode?: string
+          state?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "customer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -361,6 +525,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "customer"],
+    },
   },
 } as const
