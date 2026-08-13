@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlouseStitchingRouteImport } from './routes/blouse-stitching'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GoanDressesRouteImport } from './routes/goan-dresses'
 import { Route as OrderSuccessRouteImport } from './routes/order-success'
 import { Route as RangSakhiRouteImport } from './routes/rang-sakhi'
@@ -43,6 +44,11 @@ const CartRoute = CartRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoanDressesRoute = GoanDressesRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/blouse-stitching': typeof BlouseStitchingRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
   '/goan-dresses': typeof GoanDressesRoute
   '/order-success': typeof OrderSuccessRoute
   '/rang-sakhi': typeof RangSakhiRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/blouse-stitching': typeof BlouseStitchingRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
   '/goan-dresses': typeof GoanDressesRoute
   '/order-success': typeof OrderSuccessRoute
   '/rang-sakhi': typeof RangSakhiRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/blouse-stitching': typeof BlouseStitchingRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
   '/goan-dresses': typeof GoanDressesRoute
   '/order-success': typeof OrderSuccessRoute
   '/rang-sakhi': typeof RangSakhiRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/blouse-stitching'
     | '/cart'
     | '/checkout'
+    | '/contact'
     | '/goan-dresses'
     | '/order-success'
     | '/rang-sakhi'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/blouse-stitching'
     | '/cart'
     | '/checkout'
+    | '/contact'
     | '/goan-dresses'
     | '/order-success'
     | '/rang-sakhi'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/blouse-stitching'
     | '/cart'
     | '/checkout'
+    | '/contact'
     | '/goan-dresses'
     | '/order-success'
     | '/rang-sakhi'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   BlouseStitchingRoute: typeof BlouseStitchingRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
+  ContactRoute: typeof ContactRoute
   GoanDressesRoute: typeof GoanDressesRoute
   OrderSuccessRoute: typeof OrderSuccessRoute
   RangSakhiRoute: typeof RangSakhiRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/goan-dresses': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlouseStitchingRoute: BlouseStitchingRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
+  ContactRoute: ContactRoute,
   GoanDressesRoute: GoanDressesRoute,
   OrderSuccessRoute: OrderSuccessRoute,
   RangSakhiRoute: RangSakhiRoute,
