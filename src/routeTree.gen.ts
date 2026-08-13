@@ -10,9 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlouseStitchingRouteImport } from './routes/blouse-stitching'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GoanDressesRouteImport } from './routes/goan-dresses'
 import { Route as OrderSuccessRouteImport } from './routes/order-success'
 import { Route as RangSakhiRouteImport } from './routes/rang-sakhi'
@@ -22,6 +24,11 @@ import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlouseStitchingRoute = BlouseStitchingRouteImport.update({
@@ -37,6 +44,11 @@ const CartRoute = CartRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoanDressesRoute = GoanDressesRouteImport.update({
@@ -67,9 +79,11 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/blouse-stitching': typeof BlouseStitchingRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
   '/goan-dresses': typeof GoanDressesRoute
   '/order-success': typeof OrderSuccessRoute
   '/rang-sakhi': typeof RangSakhiRoute
@@ -78,9 +92,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/blouse-stitching': typeof BlouseStitchingRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
   '/goan-dresses': typeof GoanDressesRoute
   '/order-success': typeof OrderSuccessRoute
   '/rang-sakhi': typeof RangSakhiRoute
@@ -90,9 +106,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/blouse-stitching': typeof BlouseStitchingRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
   '/goan-dresses': typeof GoanDressesRoute
   '/order-success': typeof OrderSuccessRoute
   '/rang-sakhi': typeof RangSakhiRoute
@@ -103,9 +121,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/blouse-stitching'
     | '/cart'
     | '/checkout'
+    | '/contact'
     | '/goan-dresses'
     | '/order-success'
     | '/rang-sakhi'
@@ -114,9 +134,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/blouse-stitching'
     | '/cart'
     | '/checkout'
+    | '/contact'
     | '/goan-dresses'
     | '/order-success'
     | '/rang-sakhi'
@@ -125,9 +147,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/blouse-stitching'
     | '/cart'
     | '/checkout'
+    | '/contact'
     | '/goan-dresses'
     | '/order-success'
     | '/rang-sakhi'
@@ -137,9 +161,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   BlouseStitchingRoute: typeof BlouseStitchingRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
+  ContactRoute: typeof ContactRoute
   GoanDressesRoute: typeof GoanDressesRoute
   OrderSuccessRoute: typeof OrderSuccessRoute
   RangSakhiRoute: typeof RangSakhiRoute
@@ -154,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blouse-stitching': {
@@ -175,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/goan-dresses': {
@@ -217,9 +257,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   BlouseStitchingRoute: BlouseStitchingRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
+  ContactRoute: ContactRoute,
   GoanDressesRoute: GoanDressesRoute,
   OrderSuccessRoute: OrderSuccessRoute,
   RangSakhiRoute: RangSakhiRoute,
