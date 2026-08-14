@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 const lineSchema = z.object({
@@ -18,7 +19,8 @@ const checkoutSchema = z.object({
   state: z.string().trim().min(2).max(80),
   pincode: z.string().trim().regex(/^[0-9]{6}$/, "Enter a valid 6 digit pincode"),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
-  paymentMethod: z.enum(["cod", "online"]),
+  paymentMethod: z.enum(["cod", "online", "qr", "whatsapp"]),
+  upiReference: z.string().trim().max(60).optional().or(z.literal("")),
   items: z.array(lineSchema).min(1).max(50),
 });
 
@@ -30,9 +32,17 @@ export const placeOrder = createServerFn({ method: "POST" })
     const { priceCart, newOrderNumber, createRazorpayOrder, sendOrderEmails } = await import("./orders.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+    const { resolveRequestUser } = await import("./orders.server");
+    const userId = await resolveRequestUser(getRequestHeader("authorization") ?? null);
+
     const priced = await priceCart(data.items);
     const orderNumber = newOrderNumber();
     const isOnline = data.paymentMethod === "online";
+    const isQr = data.paymentMethod === "qr";
+    const isWhatsApp = data.paymentMethod === "whatsapp";
+
+    const paymentStatus = isQr ? "pending_verification" : "pending";
+    const orderStatus = isOnline || isQr || isWhatsApp ? "pending" : "confirmed";
 
     const { data: order, error } = await supabaseAdmin
       .from("orders")
@@ -50,8 +60,11 @@ export const placeOrder = createServerFn({ method: "POST" })
         delivery_charge: priced.delivery,
         total: priced.total,
         payment_method: data.paymentMethod,
-        payment_status: "pending",
-        order_status: isOnline ? "pending" : "confirmed",
+        payment_status: paymentStatus,
+        order_status: orderStatus,
+        user_id: userId,
+        upi_reference: data.upiReference || null,
+        source: isWhatsApp ? "whatsapp" : "web",
       })
       .select("id,order_number")
       .single();
@@ -61,6 +74,16 @@ export const placeOrder = createServerFn({ method: "POST" })
       .from("order_items")
       .insert(priced.items.map((item) => ({ ...item, order_id: order.id })));
     if (itemsError) throw new Error(itemsError.message);
+
+    if (isQr) {
+      await supabaseAdmin.from("payment_transactions").insert({
+        order_id: order.id,
+        provider: "upi_qr",
+        reference: data.upiReference || null,
+        amount: priced.total,
+        status: "pending_verification",
+      });
+    }
 
     if (isOnline) {
       const razorpay = await createRazorpayOrder(priced.total, orderNumber);
@@ -72,7 +95,10 @@ export const placeOrder = createServerFn({ method: "POST" })
         orderId: order.id,
         orderNumber,
         total: priced.total,
+        subtotal: priced.subtotal,
+        delivery: priced.delivery,
         paymentMethod: "online" as const,
+        items: priced.items.map((i) => ({ name: i.product_name, quantity: i.quantity, price: i.unit_price })),
         razorpay: { orderId: razorpay.razorpayOrderId, amount: razorpay.amount, keyId: razorpay.keyId },
       };
     }
@@ -90,8 +116,8 @@ export const placeOrder = createServerFn({ method: "POST" })
         subtotal: priced.subtotal,
         delivery_charge: priced.delivery,
         total: priced.total,
-        payment_method: "cod",
-        payment_status: "pending",
+        payment_method: data.paymentMethod,
+        payment_status: paymentStatus,
       },
       priced.items,
     );
@@ -100,7 +126,10 @@ export const placeOrder = createServerFn({ method: "POST" })
       orderId: order.id,
       orderNumber,
       total: priced.total,
-      paymentMethod: "cod" as const,
+      subtotal: priced.subtotal,
+      delivery: priced.delivery,
+      paymentMethod: data.paymentMethod,
+      items: priced.items.map((i) => ({ name: i.product_name, quantity: i.quantity, price: i.unit_price })),
       razorpay: null,
     };
   });

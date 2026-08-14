@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { formatINR, SITE, deliveryChargeFor } from "./site";
+import { formatINR, SITE } from "./site";
+import { readSettings, deliveryFor } from "./settings.server";
 
 export type CheckoutLine = { productId: string; quantity: number };
 
@@ -47,7 +48,8 @@ export async function priceCart(lines: CheckoutLine[]): Promise<PricedOrder> {
   });
 
   const subtotal = items.reduce((sum, i) => sum + i.line_total, 0);
-  const delivery = deliveryChargeFor(subtotal);
+  const settings = await readSettings();
+  const delivery = deliveryFor(subtotal, settings);
   return { items, subtotal, delivery, total: subtotal + delivery };
 }
 
@@ -189,4 +191,13 @@ export async function sendEnquiryEmail(input: { name: string; phone: string; ema
       <p style="font-size:14px;color:#3b2020;white-space:pre-wrap">${input.message}</p>
     </div></body></html>`;
   await sendEmail(business, `New enquiry from ${input.name}`, html);
+}
+
+/** Resolves the signed-in customer from the request bearer token, if any. */
+export async function resolveRequestUser(authorization: string | null): Promise<string | null> {
+  const token = authorization?.replace(/^Bearer\s+/i, "").trim();
+  if (!token) return null;
+  const { data, error } = await supabaseAdmin.auth.getUser(token);
+  if (error || !data.user) return null;
+  return data.user.id;
 }
