@@ -227,9 +227,9 @@ export const adminUpdateOrder = createServerFn({ method: "POST" })
     const { assertAdmin } = await import("./admin.server");
     await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const patch: Record<string, string> = {};
-    if (data.orderStatus) patch["order_status"] = data.orderStatus;
-    if (data.paymentStatus) patch["payment_status"] = data.paymentStatus;
+    const patch: { order_status?: string; payment_status?: string } = {};
+    if (data.orderStatus) patch.order_status = data.orderStatus;
+    if (data.paymentStatus) patch.payment_status = data.paymentStatus;
     if (Object.keys(patch).length === 0) return { ok: true };
     const { error } = await supabaseAdmin.from("orders").update(patch).eq("id", data.id);
     if (error) throw new Error(error.message);
