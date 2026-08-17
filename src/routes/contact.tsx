@@ -82,14 +82,24 @@ function ContactPage() {
           </Button>
         </div>
 
-        <form onSubmit={onSubmit} className="mt-6 max-w-lg space-y-4 rounded-xl border border-border bg-card p-4">
+        <form
+          onSubmit={onSubmit}
+          className="mt-6 max-w-lg space-y-4 rounded-xl border border-border bg-card p-4"
+        >
           <div>
             <Label htmlFor="name">Your name</Label>
             <Input id="name" name="name" required maxLength={80} className="mt-1.5 h-12" />
           </div>
           <div>
             <Label htmlFor="phone">Mobile number</Label>
-            <Input id="phone" name="phone" type="tel" required inputMode="tel" className="mt-1.5 h-12" />
+            <Input
+              id="phone"
+              name="phone"
+              type="tel"
+              required
+              inputMode="tel"
+              className="mt-1.5 h-12"
+            />
           </div>
           <div>
             <Label htmlFor="email">Email (optional)</Label>
@@ -97,7 +107,14 @@ function ContactPage() {
           </div>
           <div>
             <Label htmlFor="message">Message</Label>
-            <Textarea id="message" name="message" required maxLength={1000} rows={4} className="mt-1.5" />
+            <Textarea
+              id="message"
+              name="message"
+              required
+              maxLength={1000}
+              rows={4}
+              className="mt-1.5"
+            />
           </div>
           <Button type="submit" size="lg" className="w-full" disabled={sending}>
             {sending ? "Sending..." : "Send Message"}

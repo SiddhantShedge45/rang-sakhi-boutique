@@ -19,7 +19,12 @@ export const Route = createFileRoute("/product/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Product unavailable — Rang Sakhi" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "Product unavailable — Rang Sakhi" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
     const { product } = loaderData;
     const description = product.description.slice(0, 155);
@@ -70,7 +75,10 @@ function ProductPage() {
   return (
     <Layout stickyBar>
       <div className="container-page py-4">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-muted-foreground">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-1 text-xs text-muted-foreground"
+        >
           <Link to="/shop" className="hover:text-primary">
             Shop
           </Link>
@@ -117,7 +125,9 @@ function ProductPage() {
             <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
               {product.category?.name}
             </p>
-            <h1 className="mt-1 font-display text-2xl text-foreground md:text-4xl">{product.name}</h1>
+            <h1 className="mt-1 font-display text-2xl text-foreground md:text-4xl">
+              {product.name}
+            </h1>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <span className="text-2xl font-bold text-primary">{formatINR(product.price)}</span>
               {product.compare_at_price && (
@@ -132,7 +142,9 @@ function ProductPage() {
               )}
             </div>
 
-            <p className="mt-4 text-[15px] leading-relaxed text-foreground/85">{product.description}</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-foreground/85">
+              {product.description}
+            </p>
 
             <div className="mt-6 flex items-center gap-4">
               <span className="text-sm font-medium">Quantity</span>

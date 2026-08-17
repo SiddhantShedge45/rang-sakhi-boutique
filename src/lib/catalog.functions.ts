@@ -34,7 +34,8 @@ function publicClient() {
     global: {
       fetch: (input, init) => {
         const h = new Headers(init?.headers);
-        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
+        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`)
+          h.delete("Authorization");
         h.set("apikey", key);
         return fetch(input, { ...init, headers: h });
       },
@@ -47,15 +48,19 @@ const PRODUCT_FIELDS =
 
 export const listCatalog = createServerFn({ method: "GET" }).handler(async () => {
   const supabase = publicClient();
-  const [{ data: categories, error: catError }, { data: products, error: prodError }] = await Promise.all([
-    supabase.from("categories").select("id,name,slug,tagline,description").order("sort_order"),
-    supabase.from("products").select(PRODUCT_FIELDS).eq("is_active", true).order("created_at"),
-  ]);
+  const [{ data: categories, error: catError }, { data: products, error: prodError }] =
+    await Promise.all([
+      supabase.from("categories").select("id,name,slug,tagline,description").order("sort_order"),
+      supabase.from("products").select(PRODUCT_FIELDS).eq("is_active", true).order("created_at"),
+    ]);
   if (catError) throw new Error(catError.message);
   if (prodError) throw new Error(prodError.message);
   return {
     categories: (categories ?? []) as Category[],
-    products: ((products ?? []) as unknown as Product[]).map((p) => ({ ...p, price: Number(p.price) })),
+    products: ((products ?? []) as unknown as Product[]).map((p) => ({
+      ...p,
+      price: Number(p.price),
+    })),
   };
 });
 

@@ -14,7 +14,10 @@ export const Route = createFileRoute("/blouse-stitching")({
           "Simple, designer, embroidery and bridal blouse stitching by Rang Sakhi — stitched to your measurements with direct WhatsApp support.",
       },
       { property: "og:title", content: "Custom Blouse Stitching — Rang Sakhi" },
-      { property: "og:description", content: "Simple, designer, embroidery and premium bridal blouse stitching." },
+      {
+        property: "og:description",
+        content: "Simple, designer, embroidery and premium bridal blouse stitching.",
+      },
     ],
   }),
   component: () => (

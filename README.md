@@ -11,8 +11,9 @@ Around 80% of customers will use the website from mobile phones, so MOBILE MUST 
 Design for mobile first (360px–430px), then tablet, then desktop.
 
 ==================================================
+
 1. BRAND INFORMATION
-==================================================
+   \==================================================
 
 Business Name:
 Rang Sakhi
@@ -46,8 +47,7 @@ PREMIUM INDIAN BOUTIQUE + MODERN MOBILE E-COMMERCE STORE
 
 Do not make it look like a generic large marketplace.
 
-==================================================
-2. VISUAL DESIGN
+================================================== 2. VISUAL DESIGN
 ==================================================
 
 Use the uploaded Rang Sakhi promotional image as the visual inspiration and use the uploaded product image as the FIRST PRODUCT IMAGE.
@@ -84,6 +84,7 @@ IMPORTANT:
 Do NOT make the entire website look like a wedding invitation.
 
 Avoid:
+
 - Excessive ornaments
 - Excessive borders
 - Huge decorative elements
@@ -93,8 +94,7 @@ Avoid:
 
 The product photography should remain the main visual focus.
 
-==================================================
-3. MOBILE-FIRST REQUIREMENT
+================================================== 3. MOBILE-FIRST REQUIREMENT
 ==================================================
 
 80% of customers are expected to visit from mobile.
@@ -130,8 +130,7 @@ Everything must be easy to use with one hand.
 Minimum touch target:
 44px × 44px
 
-==================================================
-4. MOBILE NAVIGATION
+================================================== 4. MOBILE NAVIGATION
 ==================================================
 
 Create a compact sticky mobile navbar.
@@ -165,8 +164,7 @@ The cart must show the current item count.
 
 Make sure the bottom navigation does not overlap important content.
 
-==================================================
-5. DESKTOP NAVIGATION
+================================================== 5. DESKTOP NAVIGATION
 ==================================================
 
 Desktop navbar:
@@ -188,8 +186,7 @@ Cart
 
 Keep the navbar elegant and clean.
 
-==================================================
-6. PRODUCT CATEGORIES
+================================================== 6. PRODUCT CATEGORIES
 ==================================================
 
 Create exactly THREE main categories.
@@ -199,6 +196,7 @@ CATEGORY 1:
 Rang Sakhi
 
 Products:
+
 - Handmade Aasan
 - Decorative handmade products
 - Festive products
@@ -209,6 +207,7 @@ CATEGORY 2:
 Goan Dresses
 
 Products:
+
 - Women's Goan dresses
 - Traditional dresses
 - Printed dresses
@@ -219,6 +218,7 @@ CATEGORY 3:
 Blouse Stitching
 
 Products/services:
+
 - Simple blouse stitching
 - Designer blouse stitching
 - Embroidery blouse
@@ -229,8 +229,7 @@ The category system MUST be database-driven.
 
 Products should not be hardcoded directly into UI components.
 
-==================================================
-7. INITIAL REAL PRODUCT
+================================================== 7. INITIAL REAL PRODUCT
 ==================================================
 
 Use the uploaded Rang Sakhi promotional/product image as the FIRST PRODUCT IMAGE.
@@ -260,8 +259,7 @@ Add:
 
 Use the uploaded image as the primary product image.
 
-==================================================
-8. DUMMY PRODUCTS
+================================================== 8. DUMMY PRODUCTS
 ==================================================
 
 Create realistic dummy products for the other categories.
@@ -271,38 +269,36 @@ These products should clearly be easy to replace later.
 GOAN DRESSES:
 
 1. Floral Goan Dress
-Price: ₹799
+   Price: ₹799
 
 2. Traditional Printed Goan Dress
-Price: ₹899
+   Price: ₹899
 
 3. Premium Cotton Goan Dress
-Price: ₹999
+   Price: ₹999
 
 4. Festive Women's Dress
-Price: ₹1,199
-
+   Price: ₹1,199
 
 BLOUSE STITCHING:
 
 1. Simple Blouse Stitching
-Price: ₹399
+   Price: ₹399
 
 2. Designer Blouse Stitching
-Price: ₹599
+   Price: ₹599
 
 3. Embroidery Blouse
-Price: ₹799
+   Price: ₹799
 
 4. Premium Bridal Blouse
-Price: ₹1,499
+   Price: ₹1,499
 
 Use placeholder images ONLY for dummy products.
 
 Make product data easy to modify.
 
-==================================================
-9. HOME PAGE
+================================================== 9. HOME PAGE
 ==================================================
 
 Create a premium mobile-first homepage.
@@ -388,8 +384,7 @@ WhatsApp
 Instagram
 Email
 
-==================================================
-10. SHOP PAGE
+================================================== 10. SHOP PAGE
 ==================================================
 
 Create a complete Shop page.
@@ -421,8 +416,7 @@ Do NOT show long descriptions in cards.
 
 Product images should use approximately 1:1 or 4:5 ratio.
 
-==================================================
-11. PRODUCT DETAILS
+================================================== 11. PRODUCT DETAILS
 ==================================================
 
 Create a product details page.
@@ -460,8 +454,7 @@ Add to Cart | Buy Now
 
 Make sure it does not cover content.
 
-==================================================
-12. PRODUCT WHATSAPP
+================================================== 12. PRODUCT WHATSAPP
 ==================================================
 
 Every product should have:
@@ -506,8 +499,7 @@ Include the product URL/image URL in the message where appropriate.
 
 Do NOT create fake image attachment functionality.
 
-==================================================
-13. CART
+================================================== 13. CART
 ==================================================
 
 Implement a fully functional shopping cart.
@@ -535,8 +527,7 @@ Cart item count must appear in navbar and mobile bottom navigation.
 
 Persist cart during navigation.
 
-==================================================
-14. WHATSAPP CART ORDER
+================================================== 14. WHATSAPP CART ORDER
 ==================================================
 
 Create:
@@ -583,8 +574,7 @@ Open:
 
 https://wa.me/919136898151
 
-==================================================
-15. CHECKOUT
+================================================== 15. CHECKOUT
 ==================================================
 
 Create a simple mobile-first checkout.
@@ -612,8 +602,7 @@ Email → email
 
 Keep the checkout single-column on mobile.
 
-==================================================
-16. PAYMENT METHODS
+================================================== 16. PAYMENT METHODS
 ==================================================
 
 Support TWO payment methods.
@@ -639,8 +628,7 @@ Net Banking
 
 Google Pay should be provided through Razorpay/UPI rather than creating a separate fake Google Pay integration.
 
-==================================================
-17. RAZORPAY SECURITY
+================================================== 17. RAZORPAY SECURITY
 ==================================================
 
 Implement proper secure payment flow.
@@ -676,8 +664,7 @@ Validate product prices and totals on the server.
 
 Never allow customers to modify the final price through frontend requests.
 
-==================================================
-18. COD
+================================================== 18. COD
 ==================================================
 
 When customer selects:
@@ -699,8 +686,7 @@ Show:
 
 "Order Confirmed – Cash on Delivery"
 
-==================================================
-19. ONLINE PAYMENT
+================================================== 19. ONLINE PAYMENT
 ==================================================
 
 When Online Payment is selected:
@@ -726,8 +712,7 @@ Allow:
 
 Do not create duplicate orders unnecessarily.
 
-==================================================
-20. DATABASE
+================================================== 20. DATABASE
 ==================================================
 
 Use Supabase/PostgreSQL or the most suitable database available in Lovable.
@@ -787,8 +772,7 @@ Shipped
 Delivered
 Cancelled
 
-==================================================
-21. EMAIL
+================================================== 21. EMAIL
 ==================================================
 
 Implement email notifications using:
@@ -827,8 +811,7 @@ Shipping Address
 
 Use a beautiful HTML email template matching Rang Sakhi branding.
 
-==================================================
-22. CONTACT
+================================================== 22. CONTACT
 ==================================================
 
 Create a mobile-first Contact page.
@@ -871,8 +854,7 @@ Show:
 
 "Thank you! We will get back to you soon."
 
-==================================================
-23. ABOUT US
+================================================== 23. ABOUT US
 ==================================================
 
 Create a warm family-business story.
@@ -893,8 +875,7 @@ Keep the tone warm and authentic.
 
 Do not write exaggerated corporate claims.
 
-==================================================
-24. MOBILE SEARCH
+================================================== 24. MOBILE SEARCH
 ==================================================
 
 On mobile, tapping Search should open a large search interface.
@@ -911,8 +892,7 @@ Price
 
 Search should work across all categories.
 
-==================================================
-25. MOBILE FILTER
+================================================== 25. MOBILE FILTER
 ==================================================
 
 Do NOT use a large sidebar on mobile.
@@ -929,8 +909,7 @@ Button:
 
 FILTER & SORT
 
-==================================================
-26. MOBILE FLOATING WHATSAPP
+================================================== 26. MOBILE FLOATING WHATSAPP
 ==================================================
 
 Add a floating WhatsApp button.
@@ -947,8 +926,7 @@ Sticky product purchase bar
 
 Adjust position automatically depending on page.
 
-==================================================
-27. MOBILE PERFORMANCE
+================================================== 27. MOBILE PERFORMANCE
 ==================================================
 
 Optimize for Indian mobile users and normal 4G connections.
@@ -968,8 +946,7 @@ Avoid unnecessarily large JavaScript bundles.
 
 The website should load quickly.
 
-==================================================
-28. RESPONSIVE DESIGN
+================================================== 28. RESPONSIVE DESIGN
 ==================================================
 
 MOBILE:
@@ -999,8 +976,7 @@ Desktop can use:
 Full navigation
 More spacious sections
 
-==================================================
-29. ADMIN / PRODUCT MANAGEMENT
+================================================== 29. ADMIN / PRODUCT MANAGEMENT
 ==================================================
 
 Structure the application so an admin panel can be added.
@@ -1024,8 +1000,7 @@ If possible, implement a basic protected admin dashboard now.
 
 Do NOT expose admin functionality publicly.
 
-==================================================
-30. SEO
+================================================== 30. SEO
 ==================================================
 
 Add:
@@ -1051,8 +1026,7 @@ Routes:
 /about
 /contact
 
-==================================================
-31. ACCESSIBILITY
+================================================== 31. ACCESSIBILITY
 ==================================================
 
 Use:
@@ -1066,8 +1040,7 @@ Good contrast
 Accessible buttons
 Accessible forms
 
-==================================================
-32. UX
+================================================== 32. UX
 ==================================================
 
 Add:
@@ -1086,8 +1059,7 @@ Use subtle animations only.
 
 Do not over-animate.
 
-==================================================
-33. ORDER SUCCESS
+================================================== 33. ORDER SUCCESS
 ==================================================
 
 After successful order show:
@@ -1116,8 +1088,7 @@ Continue Shopping
 Order on WhatsApp
 View Order
 
-==================================================
-34. MOBILE CUSTOMER JOURNEY
+================================================== 34. MOBILE CUSTOMER JOURNEY
 ==================================================
 
 Optimize this exact journey:
@@ -1146,8 +1117,7 @@ WhatsApp / Email Confirmation
 
 The customer should be able to complete this entire journey comfortably using only a mobile phone.
 
-==================================================
-35. IMPORTANT BUSINESS RULES
+================================================== 35. IMPORTANT BUSINESS RULES
 ==================================================
 
 Do NOT require customer login.
@@ -1172,8 +1142,7 @@ Do NOT claim that a normal WhatsApp wa.me link can automatically attach multiple
 
 Use WhatsApp messages containing product/order information and URLs.
 
-==================================================
-36. INITIAL DATA
+================================================== 36. INITIAL DATA
 ==================================================
 
 Create the first real product:
@@ -1195,17 +1164,20 @@ Use the uploaded Rang Sakhi promotional image as its primary product image.
 Create dummy products for:
 
 Rang Sakhi:
+
 - Handmade Aasan Combo – ₹299
 - Festive Decorative Aasan – ₹399
 - Traditional Puja Aasan – ₹499
 
 Goan Dresses:
+
 - Floral Goan Dress – ₹799
 - Traditional Printed Goan Dress – ₹899
 - Premium Cotton Goan Dress – ₹999
 - Festive Women's Dress – ₹1,199
 
 Blouse Stitching:
+
 - Simple Blouse Stitching – ₹399
 - Designer Blouse Stitching – ₹599
 - Embroidery Blouse – ₹799
@@ -1213,16 +1185,13 @@ Blouse Stitching:
 
 Clearly structure the data so these can easily be replaced with real products later.
 
-==================================================
-37. FINAL DESIGN DIRECTION
+================================================== 37. FINAL DESIGN DIRECTION
 ==================================================
 
 The final website should feel like:
 
-A premium small Indian boutique
-+
-Modern mobile shopping experience
-+
+A premium small Indian boutique +
+Modern mobile shopping experience +
 Family-run handmade business
 
 The website should NOT feel like:
@@ -1243,8 +1212,7 @@ COD
 UPI/Google Pay through Razorpay
 Email confirmation
 
-==================================================
-38. FINAL MOBILE QA
+================================================== 38. FINAL MOBILE QA
 ==================================================
 
 Before considering the project complete, verify the design and functionality at 360px width.

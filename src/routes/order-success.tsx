@@ -11,7 +11,10 @@ export const Route = createFileRoute("/order-success")({
   head: () => ({
     meta: [
       { title: "Order Confirmed — Rang Sakhi" },
-      { name: "description", content: "Thank you for ordering from Rang Sakhi. We will confirm your order shortly." },
+      {
+        name: "description",
+        content: "Thank you for ordering from Rang Sakhi. We will confirm your order shortly.",
+      },
       { property: "og:title", content: "Order Confirmed — Rang Sakhi" },
       { property: "og:description", content: "Thank you for your order." },
       { name: "robots", content: "noindex" },

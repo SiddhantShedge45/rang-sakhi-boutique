@@ -2,7 +2,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const imageSchema = z.object({ base64: z.string().min(10), contentType: z.string().min(3).max(40) });
+const imageSchema = z.object({
+  base64: z.string().min(10),
+  contentType: z.string().min(3).max(40),
+});
 
 const productSchema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -25,7 +28,9 @@ export type AdminProductInput = z.infer<typeof productSchema>;
 
 export const bootstrapAdmin = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) =>
-    z.object({ username: z.string().trim().min(2).max(40), password: z.string().min(3).max(72) }).parse(data),
+    z
+      .object({ username: z.string().trim().min(2).max(40), password: z.string().min(3).max(72) })
+      .parse(data),
   )
   .handler(async ({ data }) => {
     const { createFirstAdmin } = await import("./admin-bootstrap.server");
@@ -46,7 +51,8 @@ export const adminDashboard = createServerFn({ method: "GET" })
     ]);
 
     const catBySlug = Object.fromEntries((categories ?? []).map((c) => [c.slug, c.id]));
-    const countIn = (slug: string) => (products ?? []).filter((p) => p.category_id === catBySlug[slug]).length;
+    const countIn = (slug: string) =>
+      (products ?? []).filter((p) => p.category_id === catBySlug[slug]).length;
 
     return {
       totalProducts: (products ?? []).length,
@@ -57,7 +63,8 @@ export const adminDashboard = createServerFn({ method: "GET" })
       totalOrders: (orders ?? []).length,
       pendingOrders: (orders ?? []).filter((o) => o.order_status === "pending").length,
       confirmedOrders: (orders ?? []).filter((o) => o.order_status === "confirmed").length,
-      pendingVerification: (orders ?? []).filter((o) => o.payment_status === "pending_verification").length,
+      pendingVerification: (orders ?? []).filter((o) => o.payment_status === "pending_verification")
+        .length,
       revenue: (orders ?? [])
         .filter((o) => o.payment_status === "paid")
         .reduce((sum, o) => sum + Number(o.total), 0),
@@ -104,7 +111,9 @@ export const adminSaveProduct = createServerFn({ method: "POST" })
 
     const uploaded: string[] = [];
     for (const image of input.newImages ?? []) {
-      uploaded.push(await storeImage("product-images", image.base64, image.contentType, "products"));
+      uploaded.push(
+        await storeImage("product-images", image.base64, image.contentType, "products"),
+      );
     }
     const images = [...input.images, ...uploaded].slice(0, 8);
 
@@ -140,12 +149,17 @@ export const adminSaveProduct = createServerFn({ method: "POST" })
 
 export const adminToggleProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) => z.object({ id: z.string().uuid(), isActive: z.boolean() }).parse(data))
+  .inputValidator((data: unknown) =>
+    z.object({ id: z.string().uuid(), isActive: z.boolean() }).parse(data),
+  )
   .handler(async ({ data, context }) => {
     const { assertAdmin } = await import("./admin.server");
     await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("products").update({ is_active: data.isActive }).eq("id", data.id);
+    const { error } = await supabaseAdmin
+      .from("products")
+      .update({ is_active: data.isActive })
+      .eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -165,7 +179,10 @@ export const adminDeleteProduct = createServerFn({ method: "POST" })
       .limit(1)
       .maybeSingle();
     if (used) {
-      const { error } = await supabaseAdmin.from("products").update({ is_active: false }).eq("id", data.id);
+      const { error } = await supabaseAdmin
+        .from("products")
+        .update({ is_active: false })
+        .eq("id", data.id);
       if (error) throw new Error(error.message);
       return { softDeleted: true };
     }
@@ -205,8 +222,17 @@ export const adminGetOrder = createServerFn({ method: "GET" })
     if (error) throw new Error(error.message);
     if (!order) throw new Error("Order not found.");
     return {
-      order: { ...order, total: Number(order.total), subtotal: Number(order.subtotal), delivery_charge: Number(order.delivery_charge) },
-      items: (items ?? []).map((i) => ({ ...i, unit_price: Number(i.unit_price), line_total: Number(i.line_total) })),
+      order: {
+        ...order,
+        total: Number(order.total),
+        subtotal: Number(order.subtotal),
+        delivery_charge: Number(order.delivery_charge),
+      },
+      items: (items ?? []).map((i) => ({
+        ...i,
+        unit_price: Number(i.unit_price),
+        line_total: Number(i.line_total),
+      })),
     };
   });
 

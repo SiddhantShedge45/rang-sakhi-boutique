@@ -16,9 +16,15 @@ export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
       { title: "Checkout — Rang Sakhi" },
-      { name: "description", content: "Guest checkout with Cash on Delivery or secure online payment." },
+      {
+        name: "description",
+        content: "Guest checkout with Cash on Delivery or secure online payment.",
+      },
       { property: "og:title", content: "Checkout — Rang Sakhi" },
-      { property: "og:description", content: "Guest checkout with Cash on Delivery or secure online payment." },
+      {
+        property: "og:description",
+        content: "Guest checkout with Cash on Delivery or secure online payment.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -81,7 +87,8 @@ function CheckoutPage() {
       }
 
       const ready = await loadRazorpay();
-      if (!ready || !window.Razorpay) throw new Error("Could not load the payment window. Please try again.");
+      if (!ready || !window.Razorpay)
+        throw new Error("Could not load the payment window. Please try again.");
 
       const rzp = new window.Razorpay({
         key: result.razorpay.keyId,
@@ -127,26 +134,54 @@ function CheckoutPage() {
       <form onSubmit={onSubmit} className="container-page py-6 lg:flex lg:items-start lg:gap-8">
         <div className="min-w-0 flex-1">
           <h1 className="font-display text-2xl text-primary md:text-3xl">Checkout</h1>
-          <p className="mt-1 text-sm text-muted-foreground">No account needed — just your delivery details.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            No account needed — just your delivery details.
+          </p>
 
           <div className="mt-5 space-y-4 rounded-xl border border-border bg-card p-4">
             <div>
               <Label htmlFor="customerName">Full name</Label>
-              <Input id="customerName" name="customerName" required maxLength={80} className="mt-1.5 h-12" />
+              <Input
+                id="customerName"
+                name="customerName"
+                required
+                maxLength={80}
+                className="mt-1.5 h-12"
+              />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <Label htmlFor="phone">Mobile number</Label>
-                <Input id="phone" name="phone" type="tel" required inputMode="tel" className="mt-1.5 h-12" />
+                <Input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  inputMode="tel"
+                  className="mt-1.5 h-12"
+                />
               </div>
               <div>
                 <Label htmlFor="email">Email (optional)</Label>
-                <Input id="email" name="email" type="email" maxLength={160} className="mt-1.5 h-12" />
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  maxLength={160}
+                  className="mt-1.5 h-12"
+                />
               </div>
             </div>
             <div>
               <Label htmlFor="address">Address</Label>
-              <Textarea id="address" name="address" required maxLength={400} rows={3} className="mt-1.5" />
+              <Textarea
+                id="address"
+                name="address"
+                required
+                maxLength={400}
+                rows={3}
+                className="mt-1.5"
+              />
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
@@ -187,14 +222,18 @@ function CheckoutPage() {
                 <RadioGroupItem value="cod" id="pay-cod" className="mt-1" />
                 <Label htmlFor="pay-cod" className="block font-normal">
                   <span className="block font-semibold">Cash on Delivery</span>
-                  <span className="block text-sm text-muted-foreground">Pay in cash when your order arrives.</span>
+                  <span className="block text-sm text-muted-foreground">
+                    Pay in cash when your order arrives.
+                  </span>
                 </Label>
               </div>
               <div className="flex items-start gap-3 rounded-lg border border-border p-3">
                 <RadioGroupItem value="online" id="pay-online" className="mt-1" />
                 <Label htmlFor="pay-online" className="block font-normal">
                   <span className="block font-semibold">Pay Online (UPI / Card)</span>
-                  <span className="block text-sm text-muted-foreground">Secure payment via Razorpay.</span>
+                  <span className="block text-sm text-muted-foreground">
+                    Secure payment via Razorpay.
+                  </span>
                 </Label>
               </div>
             </RadioGroup>
@@ -209,7 +248,9 @@ function CheckoutPage() {
                 <span className="min-w-0 truncate">
                   {item.name} × {item.quantity}
                 </span>
-                <span className="shrink-0 font-medium">{formatINR(item.price * item.quantity)}</span>
+                <span className="shrink-0 font-medium">
+                  {formatINR(item.price * item.quantity)}
+                </span>
               </li>
             ))}
           </ul>
@@ -227,7 +268,12 @@ function CheckoutPage() {
               <dd className="font-bold text-primary">{formatINR(total)}</dd>
             </div>
           </dl>
-          <Button type="submit" size="lg" className="mt-4 w-full" disabled={submitting || items.length === 0}>
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-4 w-full"
+            disabled={submitting || items.length === 0}
+          >
             {submitting ? "Placing order..." : paymentMethod === "cod" ? "Place Order" : "Pay Now"}
           </Button>
           <Button asChild variant="ghost" size="lg" className="mt-2 w-full">

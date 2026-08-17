@@ -33,7 +33,9 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-3">
         <Link to="/product/$slug" params={{ slug: product.slug }} className="min-w-0">
-          <h3 className="line-clamp-2 font-display text-[15px] leading-snug text-foreground">{product.name}</h3>
+          <h3 className="line-clamp-2 font-display text-[15px] leading-snug text-foreground">
+            {product.name}
+          </h3>
         </Link>
         <p className="mt-auto flex items-baseline gap-2">
           <span className="text-base font-bold text-primary">{formatINR(product.price)}</span>

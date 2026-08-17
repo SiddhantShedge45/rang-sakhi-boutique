@@ -26,7 +26,8 @@ export async function createFirstAdmin(username: string, password: string) {
     email_confirm: true,
     user_metadata: { full_name: username, is_admin: true },
   });
-  if (error || !created.user) throw new Error(error?.message ?? "Could not create the admin account.");
+  if (error || !created.user)
+    throw new Error(error?.message ?? "Could not create the admin account.");
 
   const { error: grantError } = await supabaseAdmin
     .from("user_roles")

@@ -102,7 +102,9 @@ export function SiteHeader() {
                       to={link.to}
                       onClick={() => setMenuOpen(false)}
                       className={`rounded-lg px-4 py-3.5 text-base transition-colors hover:bg-accent ${
-                        pathname === link.to ? "bg-accent font-semibold text-primary" : "text-foreground"
+                        pathname === link.to
+                          ? "bg-accent font-semibold text-primary"
+                          : "text-foreground"
                       }`}
                     >
                       {link.label}

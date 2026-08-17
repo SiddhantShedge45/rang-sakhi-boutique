@@ -18,7 +18,10 @@ export type PublicSettings = {
 const settingsSchema = z.object({
   business_name: z.string().trim().min(1).max(80),
   business_phone: z.string().trim().max(30),
-  whatsapp_number: z.string().trim().regex(/^[0-9]{8,15}$/, "Digits only, including country code"),
+  whatsapp_number: z
+    .string()
+    .trim()
+    .regex(/^[0-9]{8,15}$/, "Digits only, including country code"),
   business_email: z.string().trim().max(160).optional().or(z.literal("")),
   instagram_url: z.string().trim().max(200).optional().or(z.literal("")),
   upi_id: z.string().trim().max(120).optional().or(z.literal("")),
@@ -26,10 +29,12 @@ const settingsSchema = z.object({
   free_delivery_above: z.number().min(0).max(1000000),
 });
 
-export const getSettings = createServerFn({ method: "GET" }).handler(async (): Promise<PublicSettings> => {
-  const { readSettings } = await import("./settings.server");
-  return readSettings();
-});
+export const getSettings = createServerFn({ method: "GET" }).handler(
+  async (): Promise<PublicSettings> => {
+    const { readSettings } = await import("./settings.server");
+    return readSettings();
+  },
+);
 
 export const settingsQueryOptions = queryOptions({
   queryKey: ["settings"],
@@ -71,7 +76,10 @@ export const uploadUpiQr = createServerFn({ method: "POST" })
     await assertAdmin(context.supabase, context.userId);
     const url = await storeImage("upi-qr", data.base64, data.contentType, "qr");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("admin_settings").update({ upi_qr_url: url }).eq("id", true);
+    const { error } = await supabaseAdmin
+      .from("admin_settings")
+      .update({ upi_qr_url: url })
+      .eq("id", true);
     if (error) throw new Error(error.message);
     return { url };
   });

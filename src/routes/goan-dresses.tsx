@@ -14,7 +14,10 @@ export const Route = createFileRoute("/goan-dresses")({
           "Comfortable and elegant women's Goan dresses from Rang Sakhi — floral, printed, premium cotton and festive wear with Cash on Delivery and UPI.",
       },
       { property: "og:title", content: "Women's Goan Dresses — Rang Sakhi" },
-      { property: "og:description", content: "Floral, printed, cotton and festive Goan dresses for women." },
+      {
+        property: "og:description",
+        content: "Floral, printed, cotton and festive Goan dresses for women.",
+      },
     ],
   }),
   component: () => (

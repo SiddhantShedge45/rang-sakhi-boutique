@@ -1,7 +1,14 @@
 import { useMemo, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { SlidersHorizontal, Search } from "lucide-react";
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger, DrawerClose } from "@/components/ui/drawer";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  DrawerClose,
+} from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -80,7 +87,11 @@ export function ProductBrowser({
       </fieldset>
       <fieldset>
         <legend className="text-sm font-semibold">Sort by</legend>
-        <RadioGroup value={sort} onValueChange={(v) => setSort(v as Sort)} className="mt-3 space-y-2">
+        <RadioGroup
+          value={sort}
+          onValueChange={(v) => setSort(v as Sort)}
+          className="mt-3 space-y-2"
+        >
           {[
             { value: "featured", label: "Featured" },
             { value: "price-asc", label: "Price: Low to High" },

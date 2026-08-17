@@ -153,7 +153,8 @@
 
 /* Subtle festive motif used sparingly as a section backdrop. */
 @utility motif-bg {
-  background-image: radial-gradient(
+  background-image:
+    radial-gradient(
       circle at 12% 18%,
       color-mix(in oklab, var(--gold) 22%, transparent) 0 1.5px,
       transparent 2px

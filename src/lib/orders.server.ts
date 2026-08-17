@@ -88,7 +88,11 @@ export async function createRazorpayOrder(amountInRupees: number, receipt: strin
   return { razorpayOrderId: order.id, amount: order.amount, keyId };
 }
 
-export function verifyRazorpaySignature(orderId: string, paymentId: string, signature: string): boolean {
+export function verifyRazorpaySignature(
+  orderId: string,
+  paymentId: string,
+  signature: string,
+): boolean {
   const keySecret = process.env["RAZORPAY_KEY_SECRET"];
   if (!keySecret) return false;
   const expected = createHmac("sha256", keySecret).update(`${orderId}|${paymentId}`).digest("hex");
@@ -169,14 +173,23 @@ export async function sendOrderEmails(order: EmailOrder, items: PricedOrder["ite
       await sendEmail(order.email, `Rang Sakhi — Order ${order.order_number} confirmed`, html);
     }
     if (business) {
-      await sendEmail(business, `New order ${order.order_number} — ${formatINR(order.total)}`, html);
+      await sendEmail(
+        business,
+        `New order ${order.order_number} — ${formatINR(order.total)}`,
+        html,
+      );
     }
   } catch (error) {
     console.error("Order email failed", error);
   }
 }
 
-export async function sendEnquiryEmail(input: { name: string; phone: string; email?: string | undefined; message: string }) {
+export async function sendEnquiryEmail(input: {
+  name: string;
+  phone: string;
+  email?: string | undefined;
+  message: string;
+}) {
   const business = process.env["BUSINESS_EMAIL"];
   if (!business) {
     console.warn("BUSINESS_EMAIL is not configured; enquiry not emailed.");
