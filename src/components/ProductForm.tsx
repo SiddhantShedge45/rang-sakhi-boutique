@@ -67,24 +67,31 @@ export function ProductForm({ categories, initialData, onSubmit, isLoading }: Pr
     const files = e.currentTarget.files;
     if (!files) return;
 
+    const validFiles: File[] = [];
+    for (let i = 0; i < files.length; i++) {
+      if (files[i].type.startsWith("image/")) {
+        validFiles.push(files[i]);
+      } else {
+        toast.error(`${files[i].name} is not an image`);
+      }
+    }
+
+    if (validFiles.length === 0) return;
+
     const newImages: Array<{ base64: string; contentType: string }> = [];
     const newPreviews: string[] = [];
+    let completed = 0;
 
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      if (!file.type.startsWith("image/")) {
-        toast.error(`${file.name} is not an image`);
-        continue;
-      }
-
+    validFiles.forEach((file) => {
       const reader = new FileReader();
       reader.onload = (event) => {
         if (event.target?.result) {
           const base64 = (event.target.result as string).split(",")[1];
           newImages.push({ base64, contentType: file.type });
           newPreviews.push(event.target.result as string);
+          completed++;
 
-          if (newPreviews.length === Object.keys(files).length) {
+          if (completed === validFiles.length) {
             setForm((prev) => ({
               ...prev,
               newImages: [...prev.newImages, ...newImages],
@@ -94,7 +101,7 @@ export function ProductForm({ categories, initialData, onSubmit, isLoading }: Pr
         }
       };
       reader.readAsDataURL(file);
-    }
+    });
 
     e.currentTarget.value = "";
   };

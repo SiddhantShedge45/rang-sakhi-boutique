@@ -8,8 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth, usernameToEmail } from "@/lib/auth";
-import { bootstrapAdmin } from "@/lib/admin.functions";
+import { useAuth } from "@/lib/auth";
 
 const searchSchema = z.object({
   mode: z.enum(["customer", "admin"]).optional(),
@@ -91,22 +90,12 @@ function AuthPage() {
   async function adminSignIn(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const username = String(form.get("username") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
     setBusy(true);
-    const email = usernameToEmail(username);
-    let { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) {
-      // First-time setup: creates the owner account only if no admin exists yet.
-      try {
-        await bootstrapAdmin({ data: { username, password } });
-        ({ error } = await supabase.auth.signInWithPassword({ email, password }));
-      } catch {
-        /* an admin already exists — fall through to the sign-in error */
-      }
-    }
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
-    if (error) toast.error("Incorrect username or password.");
+    if (error) toast.error(error.message);
   }
 
   return (
@@ -127,12 +116,13 @@ function AuthPage() {
             className="mt-6 space-y-4 rounded-xl border border-border bg-card p-4"
           >
             <div>
-              <Label htmlFor="username">Username</Label>
+              <Label htmlFor="admin-email">Email</Label>
               <Input
-                id="username"
-                name="username"
+                id="admin-email"
+                name="email"
+                type="email"
                 required
-                autoComplete="username"
+                autoComplete="email"
                 className="mt-1.5 h-12"
               />
             </div>

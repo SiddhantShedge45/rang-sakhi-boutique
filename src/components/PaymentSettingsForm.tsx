@@ -13,6 +13,7 @@ export function PaymentSettingsForm() {
   const queryClient = useQueryClient();
   const [isUpdatingSettings, setIsUpdatingSettings] = useState(false);
   const [isUploadingQr, setIsUploadingQr] = useState(false);
+  const [qrPreviewUrl, setQrPreviewUrl] = useState<string | null>(null);
 
   const { data: settings } = useSuspenseQuery({
     queryKey: ["admin-settings"],
@@ -53,24 +54,29 @@ export function PaymentSettingsForm() {
       return;
     }
 
-    try {
-      setIsUploadingQr(true);
-      const reader = new FileReader();
-      reader.onload = async (event) => {
-        if (event.target?.result) {
-          const base64 = (event.target.result as string).split(",")[1];
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      if (event.target?.result) {
+        const previewUrl = event.target.result as string;
+        setQrPreviewUrl(previewUrl);
+
+        try {
+          setIsUploadingQr(true);
+          const base64 = previewUrl.split(",")[1];
           await uploadUpiQr({ base64, contentType: file.type });
           toast.success("UPI QR code updated successfully");
+          setQrPreviewUrl(null);
           await queryClient.invalidateQueries({ queryKey: ["admin-settings"] });
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : "Failed to upload QR code");
+          setQrPreviewUrl(null);
+        } finally {
+          setIsUploadingQr(false);
         }
-      };
-      reader.readAsDataURL(file);
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to upload QR code");
-    } finally {
-      setIsUploadingQr(false);
-      e.currentTarget.value = "";
-    }
+      }
+    };
+    reader.readAsDataURL(file);
+    e.currentTarget.value = "";
   };
 
   return (
@@ -103,7 +109,18 @@ export function PaymentSettingsForm() {
 
           <div className="border-t border-border pt-4">
             <h4 className="font-medium mb-3">UPI QR Code</h4>
-            {settings.upi_qr_url ? (
+            {qrPreviewUrl ? (
+              <div className="space-y-3">
+                <img
+                  src={qrPreviewUrl}
+                  alt="UPI QR Code Preview"
+                  className="max-w-xs rounded border border-border p-2"
+                />
+                <p className="text-sm text-muted-foreground">
+                  {isUploadingQr ? "Uploading..." : "Preview - ready to upload"}
+                </p>
+              </div>
+            ) : settings.upi_qr_url ? (
               <div className="space-y-3">
                 <img
                   src={settings.upi_qr_url}
