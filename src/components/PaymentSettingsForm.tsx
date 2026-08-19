@@ -27,14 +27,16 @@ export function PaymentSettingsForm() {
     try {
       setIsUpdatingSettings(true);
       await updateSettings({
-        business_name: settings.business_name,
-        business_phone: settings.business_phone,
-        whatsapp_number: settings.whatsapp_number,
-        business_email: settings.business_email || "",
-        instagram_url: settings.instagram_url || "",
-        upi_id: upiId,
-        delivery_charge: settings.delivery_charge,
-        free_delivery_above: settings.free_delivery_above,
+        data: {
+          business_name: settings.business_name,
+          business_phone: settings.business_phone,
+          whatsapp_number: settings.whatsapp_number,
+          business_email: settings.business_email || "",
+          instagram_url: settings.instagram_url || "",
+          upi_id: upiId,
+          delivery_charge: settings.delivery_charge,
+          free_delivery_above: settings.free_delivery_above,
+        },
       });
       toast.success("UPI ID updated successfully");
       await queryClient.invalidateQueries({ queryKey: ["admin-settings"] });
@@ -63,7 +65,7 @@ export function PaymentSettingsForm() {
         try {
           setIsUploadingQr(true);
           const base64 = previewUrl.split(",")[1];
-          await uploadUpiQr({ base64, contentType: file.type });
+          await uploadUpiQr({ data: { base64, contentType: file.type } });
           toast.success("UPI QR code updated successfully");
           setQrPreviewUrl(null);
           await queryClient.invalidateQueries({ queryKey: ["admin-settings"] });

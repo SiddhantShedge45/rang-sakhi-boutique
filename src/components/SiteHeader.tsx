@@ -4,6 +4,7 @@ import { Menu, Search, ShoppingBag, Phone, Instagram, X } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
+import { useAuth } from "@/lib/auth";
 import { SITE } from "@/lib/site";
 import { SearchDialog } from "./SearchDialog";
 
@@ -31,6 +32,8 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { session, profile } = useAuth();
+  const firstName = profile?.full_name.trim().split(/\s+/)[0] || "Account";
 
   return (
     <>
@@ -81,6 +84,13 @@ export function SiteHeader() {
               <CartBadge />
             </Link>
 
+            <Link
+              to={session ? "/account" : "/auth"}
+              className="hidden rounded-md px-3 py-2 text-sm text-foreground/80 transition-colors hover:bg-accent hover:text-primary sm:block"
+            >
+              {session ? `Hi, ${firstName}` : "Sign in"}
+            </Link>
+
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
                 <button
@@ -110,6 +120,13 @@ export function SiteHeader() {
                       {link.label}
                     </Link>
                   ))}
+                  <Link
+                    to={session ? "/account" : "/auth"}
+                    onClick={() => setMenuOpen(false)}
+                    className="rounded-lg px-4 py-3.5 text-base text-foreground hover:bg-accent"
+                  >
+                    {session ? `Hi, ${firstName}` : "Sign in"}
+                  </Link>
                   <a
                     href={SITE.instagramUrl}
                     target="_blank"

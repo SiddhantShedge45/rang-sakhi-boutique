@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const lineSchema = z.object({
   productId: z.string().uuid(),
@@ -30,14 +30,12 @@ const checkoutSchema = z.object({
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
 
 export const placeOrder = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((data: unknown) => checkoutSchema.parse(data))
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     const { priceCart, newOrderNumber, createRazorpayOrder, sendOrderEmails } =
       await import("./orders.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    const { resolveRequestUser } = await import("./orders.server");
-    const userId = await resolveRequestUser(getRequestHeader("authorization") ?? null);
 
     const priced = await priceCart(data.items);
     const orderNumber = newOrderNumber();
@@ -66,7 +64,7 @@ export const placeOrder = createServerFn({ method: "POST" })
         payment_method: data.paymentMethod,
         payment_status: paymentStatus,
         order_status: orderStatus,
-        user_id: userId,
+        user_id: context.userId,
         upi_reference: data.upiReference || null,
         source: isWhatsApp ? "whatsapp" : "web",
       })
@@ -151,6 +149,7 @@ export const placeOrder = createServerFn({ method: "POST" })
   });
 
 export const verifyPayment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((data: unknown) =>
     z
       .object({
@@ -161,7 +160,7 @@ export const verifyPayment = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     const { verifyRazorpaySignature, sendOrderEmails } = await import("./orders.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 

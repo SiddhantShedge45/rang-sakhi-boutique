@@ -23,8 +23,10 @@ function NewProduct() {
     try {
       setIsSubmitting(true);
       await adminSaveProduct({
-        id: null,
-        product: formData,
+        data: {
+          id: null,
+          product: formData,
+        },
       });
       await queryClient.invalidateQueries({ queryKey: ["admin-products"] });
       await navigate({ to: "/admin/products" });

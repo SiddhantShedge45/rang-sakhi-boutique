@@ -34,8 +34,10 @@ function EditProduct() {
     try {
       setIsSubmitting(true);
       await adminSaveProduct({
-        id,
-        product: formData,
+        data: {
+          id,
+          product: formData,
+        },
       });
       await queryClient.invalidateQueries({ queryKey: ["admin-products"] });
       await navigate({ to: "/admin/products" });

@@ -38,19 +38,24 @@ interface ProductFormProps {
 
 export function ProductForm({ categories, initialData, onSubmit, isLoading }: ProductFormProps) {
   const [form, setForm] = useState<ProductFormData>(
-    initialData || {
-      name: "",
-      categoryId: categories[0]?.id || "",
-      price: 0,
-      compareAtPrice: null,
-      description: "",
-      stock: 0,
-      featured: false,
-      specialOffer: false,
-      isCustomizable: false,
-      images: [],
-      newImages: [],
-    },
+    initialData
+      ? (() => {
+          const { id: _id, ...productData } = initialData;
+          return productData;
+        })()
+      : {
+          name: "",
+          categoryId: categories[0]?.id || "",
+          price: 0,
+          compareAtPrice: null,
+          description: "",
+          stock: 0,
+          featured: false,
+          specialOffer: false,
+          isCustomizable: false,
+          images: [],
+          newImages: [],
+        },
   );
 
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
@@ -58,7 +63,8 @@ export function ProductForm({ categories, initialData, onSubmit, isLoading }: Pr
 
   useEffect(() => {
     if (initialData) {
-      setForm(initialData);
+      const { id: _id, ...productData } = initialData;
+      setForm(productData);
       setPrimaryIndex(0);
     }
   }, [initialData]);
@@ -149,7 +155,8 @@ export function ProductForm({ categories, initialData, onSubmit, isLoading }: Pr
     }
 
     try {
-      await onSubmit(form);
+      const { id: _id, ...productData } = form as ProductFormData & { id?: string };
+      await onSubmit(productData);
       toast.success(initialData ? "Product updated successfully" : "Product created successfully");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to save product");
