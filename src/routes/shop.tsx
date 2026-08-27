@@ -14,7 +14,10 @@ export const Route = createFileRoute("/shop")({
           "Browse all Rang Sakhi products: handmade aasan and festive decor, women's Goan dresses and custom blouse stitching. Filter by category, price and more.",
       },
       { property: "og:title", content: "Shop All Products — Rang Sakhi" },
-      { property: "og:description", content: "Handmade decor, Goan dresses and custom blouse stitching." },
+      {
+        property: "og:description",
+        content: "Handmade decor, Goan dresses and custom blouse stitching.",
+      },
     ],
   }),
   component: () => (

@@ -9,7 +9,10 @@ export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
       { title: "Your Cart — Rang Sakhi" },
-      { name: "description", content: "Review your Rang Sakhi cart and checkout with Cash on Delivery or UPI." },
+      {
+        name: "description",
+        content: "Review your Rang Sakhi cart and checkout with Cash on Delivery or UPI.",
+      },
       { property: "og:title", content: "Your Cart — Rang Sakhi" },
       { property: "og:description", content: "Review your items and place your order." },
       { name: "robots", content: "noindex" },
@@ -48,7 +51,10 @@ function CartPage() {
         <div className="mt-5 lg:flex lg:items-start lg:gap-8">
           <ul className="min-w-0 flex-1 space-y-3">
             {items.map((item) => (
-              <li key={item.productId} className="flex gap-3 rounded-xl border border-border bg-card p-3">
+              <li
+                key={item.productId}
+                className="flex gap-3 rounded-xl border border-border bg-card p-3"
+              >
                 <Link to="/product/$slug" params={{ slug: item.slug }} className="shrink-0">
                   <img
                     src={item.image ?? "/images/handmade-aasan-combo.jpg"}

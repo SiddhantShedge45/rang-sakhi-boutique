@@ -8,7 +8,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { catalogQueryOptions } from "@/lib/catalog.functions";
 import { formatINR } from "@/lib/site";
 
-export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
+export function SearchDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+}) {
   const [term, setTerm] = useState("");
   const { data, isLoading } = useQuery({ ...catalogQueryOptions, enabled: open });
 
@@ -83,9 +89,13 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                   />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{product.name}</span>
-                    <span className="block text-xs text-muted-foreground">{product.category?.name}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {product.category?.name}
+                    </span>
                   </span>
-                  <span className="shrink-0 text-sm font-semibold text-primary">{formatINR(product.price)}</span>
+                  <span className="shrink-0 text-sm font-semibold text-primary">
+                    {formatINR(product.price)}
+                  </span>
                 </Link>
               </li>
             ))}

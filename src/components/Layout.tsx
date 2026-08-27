@@ -13,8 +13,8 @@ function Footer() {
         <div>
           <h2 className="font-display text-xl">Rang Sakhi</h2>
           <p className="mt-2 max-w-xs text-sm text-primary-foreground/75">
-            A family-run creative business — handmade traditional products, Goan dresses and custom blouse
-            stitching.
+            A family-run creative business — handmade traditional products, Goan dresses and custom
+            blouse stitching.
           </p>
         </div>
         <nav aria-label="Quick links">

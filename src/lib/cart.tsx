@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { deliveryChargeFor } from "./site";
 
 export type CartItem = {
@@ -54,7 +62,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const existing = prev.find((i) => i.productId === item.productId);
       if (existing) {
         return prev.map((i) =>
-          i.productId === item.productId ? { ...i, quantity: Math.min(99, i.quantity + quantity) } : i,
+          i.productId === item.productId
+            ? { ...i, quantity: Math.min(99, i.quantity + quantity) }
+            : i,
         );
       }
       return [...prev, { ...item, quantity }];
@@ -65,7 +75,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems((prev) =>
       quantity <= 0
         ? prev.filter((i) => i.productId !== productId)
-        : prev.map((i) => (i.productId === productId ? { ...i, quantity: Math.min(99, quantity) } : i)),
+        : prev.map((i) =>
+            i.productId === productId ? { ...i, quantity: Math.min(99, quantity) } : i,
+          ),
     );
   }, []);
 

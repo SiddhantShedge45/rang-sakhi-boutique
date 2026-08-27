@@ -16,7 +16,8 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About Rang Sakhi — Family-Run Indian Boutique" },
       {
         property: "og:description",
-        content: "Handmade traditional products, Goan dresses and custom blouse stitching, made by hand with love.",
+        content:
+          "Handmade traditional products, Goan dresses and custom blouse stitching, made by hand with love.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,9 +27,21 @@ export const Route = createFileRoute("/about")({
 });
 
 const VALUES = [
-  { icon: Heart, title: "Made With Love", text: "Every piece is created by hand in our small family workshop." },
-  { icon: Sparkles, title: "Traditional Roots", text: "Designs inspired by festive Indian craft and Goan colour." },
-  { icon: Scissors, title: "Custom Fit", text: "Blouse stitching tailored precisely to your measurements." },
+  {
+    icon: Heart,
+    title: "Made With Love",
+    text: "Every piece is created by hand in our small family workshop.",
+  },
+  {
+    icon: Sparkles,
+    title: "Traditional Roots",
+    text: "Designs inspired by festive Indian craft and Goan colour.",
+  },
+  {
+    icon: Scissors,
+    title: "Custom Fit",
+    text: "Blouse stitching tailored precisely to your measurements.",
+  },
 ];
 
 function AboutPage() {
@@ -38,9 +51,10 @@ function AboutPage() {
         <div className="container-page">
           <h1 className="font-display text-3xl text-primary md:text-4xl">Our Story</h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Rang Sakhi began at a family dining table — a few handmade aasans, a sewing machine and a wish to bring
-            traditional Indian craft to more homes. Today we create handmade festive products, colourful Goan dresses
-            and custom-stitched blouses, all made in small batches so every order stays personal.
+            Rang Sakhi began at a family dining table — a few handmade aasans, a sewing machine and
+            a wish to bring traditional Indian craft to more homes. Today we create handmade festive
+            products, colourful Goan dresses and custom-stitched blouses, all made in small batches
+            so every order stays personal.
           </p>
         </div>
       </section>

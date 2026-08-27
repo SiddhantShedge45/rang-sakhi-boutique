@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const lineSchema = z.object({
   productId: z.string().uuid(),
@@ -17,7 +17,10 @@ const checkoutSchema = z.object({
   address: z.string().trim().min(5).max(400),
   city: z.string().trim().min(2).max(80),
   state: z.string().trim().min(2).max(80),
-  pincode: z.string().trim().regex(/^[0-9]{6}$/, "Enter a valid 6 digit pincode"),
+  pincode: z
+    .string()
+    .trim()
+    .regex(/^[0-9]{6}$/, "Enter a valid 6 digit pincode"),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
   paymentMethod: z.enum(["cod", "online", "qr", "whatsapp"]),
   upiReference: z.string().trim().max(60).optional().or(z.literal("")),
@@ -27,13 +30,12 @@ const checkoutSchema = z.object({
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
 
 export const placeOrder = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((data: unknown) => checkoutSchema.parse(data))
-  .handler(async ({ data }) => {
-    const { priceCart, newOrderNumber, createRazorpayOrder, sendOrderEmails } = await import("./orders.server");
+  .handler(async ({ data, context }) => {
+    const { priceCart, newOrderNumber, createRazorpayOrder, sendOrderEmails } =
+      await import("./orders.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    const { resolveRequestUser } = await import("./orders.server");
-    const userId = await resolveRequestUser(getRequestHeader("authorization") ?? null);
 
     const priced = await priceCart(data.items);
     const orderNumber = newOrderNumber();
@@ -62,7 +64,7 @@ export const placeOrder = createServerFn({ method: "POST" })
         payment_method: data.paymentMethod,
         payment_status: paymentStatus,
         order_status: orderStatus,
-        user_id: userId,
+        user_id: context.userId,
         upi_reference: data.upiReference || null,
         source: isWhatsApp ? "whatsapp" : "web",
       })
@@ -98,8 +100,16 @@ export const placeOrder = createServerFn({ method: "POST" })
         subtotal: priced.subtotal,
         delivery: priced.delivery,
         paymentMethod: "online" as const,
-        items: priced.items.map((i) => ({ name: i.product_name, quantity: i.quantity, price: i.unit_price })),
-        razorpay: { orderId: razorpay.razorpayOrderId, amount: razorpay.amount, keyId: razorpay.keyId },
+        items: priced.items.map((i) => ({
+          name: i.product_name,
+          quantity: i.quantity,
+          price: i.unit_price,
+        })),
+        razorpay: {
+          orderId: razorpay.razorpayOrderId,
+          amount: razorpay.amount,
+          keyId: razorpay.keyId,
+        },
       };
     }
 
@@ -129,12 +139,17 @@ export const placeOrder = createServerFn({ method: "POST" })
       subtotal: priced.subtotal,
       delivery: priced.delivery,
       paymentMethod: data.paymentMethod,
-      items: priced.items.map((i) => ({ name: i.product_name, quantity: i.quantity, price: i.unit_price })),
+      items: priced.items.map((i) => ({
+        name: i.product_name,
+        quantity: i.quantity,
+        price: i.unit_price,
+      })),
       razorpay: null,
     };
   });
 
 export const verifyPayment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((data: unknown) =>
     z
       .object({
@@ -145,7 +160,7 @@ export const verifyPayment = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     const { verifyRazorpaySignature, sendOrderEmails } = await import("./orders.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -155,9 +170,14 @@ export const verifyPayment = createServerFn({ method: "POST" })
       .eq("id", data.orderId)
       .maybeSingle();
     if (error || !order) throw new Error("Order not found.");
-    if (order.razorpay_order_id !== data.razorpayOrderId) throw new Error("Payment does not match this order.");
+    if (order.razorpay_order_id !== data.razorpayOrderId)
+      throw new Error("Payment does not match this order.");
 
-    const valid = verifyRazorpaySignature(data.razorpayOrderId, data.razorpayPaymentId, data.razorpaySignature);
+    const valid = verifyRazorpaySignature(
+      data.razorpayOrderId,
+      data.razorpayPaymentId,
+      data.razorpaySignature,
+    );
     if (!valid) {
       await supabaseAdmin.from("orders").update({ payment_status: "failed" }).eq("id", order.id);
       throw new Error("Payment could not be verified. Please try again.");

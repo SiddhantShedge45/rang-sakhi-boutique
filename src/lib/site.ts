@@ -60,7 +60,14 @@ export function cartWhatsAppMessage(params: {
   phone?: string;
   address?: string;
 }): string {
-  const lines = ["Hello Rang Sakhi,", "", "I would like to place an order.", "", "Order Details:", ""];
+  const lines = [
+    "Hello Rang Sakhi,",
+    "",
+    "I would like to place an order.",
+    "",
+    "Order Details:",
+    "",
+  ];
   for (const item of params.items) {
     lines.push(`${item.name} × ${item.quantity}`, formatINR(item.price * item.quantity), "");
   }

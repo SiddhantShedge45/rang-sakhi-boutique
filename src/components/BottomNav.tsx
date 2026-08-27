@@ -32,7 +32,6 @@ export function BottomNav() {
                   active ? "text-primary" : "text-muted-foreground"
                 }`}
               >
-
                 <span className="relative">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                   {item.label === "Cart" && count > 0 && (

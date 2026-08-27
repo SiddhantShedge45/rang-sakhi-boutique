@@ -14,7 +14,10 @@ export const Route = createFileRoute("/rang-sakhi")({
           "Handmade aasan combos, decorative and festive products made with care by Rang Sakhi. Perfect for puja, celebrations and traditional home decoration.",
       },
       { property: "og:title", content: "Handmade Aasan & Festive Decor — Rang Sakhi" },
-      { property: "og:description", content: "Handmade aasan, decorative and festive products made with care." },
+      {
+        property: "og:description",
+        content: "Handmade aasan, decorative and festive products made with care.",
+      },
     ],
   }),
   component: () => (

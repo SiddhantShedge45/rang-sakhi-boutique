@@ -17,9 +17,15 @@ export const Route = createFileRoute("/_authenticated/account")({
   head: () => ({
     meta: [
       { title: "My Account — Rang Sakhi" },
-      { name: "description", content: "Manage your Rang Sakhi delivery details and view your order history." },
+      {
+        name: "description",
+        content: "Manage your Rang Sakhi delivery details and view your order history.",
+      },
       { property: "og:title", content: "My Account — Rang Sakhi" },
-      { property: "og:description", content: "Manage your Rang Sakhi delivery details and view your order history." },
+      {
+        property: "og:description",
+        content: "Manage your Rang Sakhi delivery details and view your order history.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -32,7 +38,14 @@ function AccountPage() {
   const { profile, user, refreshProfile, signOut } = useAuth();
   const saveProfile = useServerFn(updateMyProfile);
   const fetchOrders = useServerFn(myOrders);
-  const [form, setForm] = useState({ fullName: "", phone: "", address: "", city: "", state: "", pincode: "" });
+  const [form, setForm] = useState({
+    fullName: "",
+    phone: "",
+    address: "",
+    city: "",
+    state: "",
+    pincode: "",
+  });
 
   useEffect(() => {
     if (!profile) return;
@@ -61,7 +74,7 @@ function AccountPage() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await signOut();
-    void navigate({ to: "/auth", replace: true });
+    void navigate({ to: "/", replace: true });
   }
 
   return (
