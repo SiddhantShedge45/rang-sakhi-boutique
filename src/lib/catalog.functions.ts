@@ -46,6 +46,9 @@ function publicClient() {
 const PRODUCT_FIELDS =
   "id,name,slug,description,price,compare_at_price,images,stock,featured,special_offer,is_customizable,created_at,category:categories(name,slug)";
 
+// Temporarily expose only the Rang Sakhi category to customers.
+const CUSTOMER_VISIBLE_CATEGORY_SLUGS = ["rang-sakhi"] as const;
+
 export const listCatalog = createServerFn({ method: "GET" }).handler(async () => {
   const supabase = publicClient();
   const [{ data: categories, error: catError }, { data: products, error: prodError }] =
@@ -56,11 +59,19 @@ export const listCatalog = createServerFn({ method: "GET" }).handler(async () =>
   if (catError) throw new Error(catError.message);
   if (prodError) throw new Error(prodError.message);
   return {
-    categories: (categories ?? []) as Category[],
-    products: ((products ?? []) as unknown as Product[]).map((p) => ({
-      ...p,
-      price: Number(p.price),
-    })),
+    categories: (categories ?? []).filter((category) =>
+      CUSTOMER_VISIBLE_CATEGORY_SLUGS.includes(category.slug as (typeof CUSTOMER_VISIBLE_CATEGORY_SLUGS)[number]),
+    ) as Category[],
+    products: ((products ?? []) as unknown as Product[])
+      .filter((product) =>
+        CUSTOMER_VISIBLE_CATEGORY_SLUGS.includes(
+          product.category?.slug as (typeof CUSTOMER_VISIBLE_CATEGORY_SLUGS)[number],
+        ),
+      )
+      .map((p) => ({
+        ...p,
+        price: Number(p.price),
+      })),
   };
 });
 

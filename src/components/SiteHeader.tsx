@@ -6,14 +6,16 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { useAuth } from "@/lib/auth";
 import { SITE } from "@/lib/site";
+import logo from "@/assets/logo.png";
 import { SearchDialog } from "./SearchDialog";
 
 const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/shop", label: "Shop" },
   { to: "/rang-sakhi", label: "Rang Sakhi" },
-  { to: "/goan-dresses", label: "Goan Dresses" },
-  { to: "/blouse-stitching", label: "Blouse Stitching" },
+  // Future customer categories remain available in their routes, but are currently hidden.
+  // { to: "/goan-dresses", label: "Goan Dresses" },
+  // { to: "/blouse-stitching", label: "Blouse Stitching" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -40,9 +42,7 @@ export function SiteHeader() {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="container-page grid h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 md:h-16">
           <Link to="/" className="flex min-w-0 items-center gap-2" aria-label="Rang Sakhi home">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary font-display text-sm text-primary-foreground">
-              RS
-            </span>
+            <img src={logo} alt="" className="h-9 w-9 shrink-0 object-contain md:h-10 md:w-10" />
             <span className="min-w-0">
               <span className="block truncate font-display text-lg leading-none text-primary md:text-xl">
                 Rang Sakhi
@@ -86,6 +86,7 @@ export function SiteHeader() {
 
             <Link
               to={session ? "/account" : "/auth"}
+              search={session ? undefined : { redirect: pathname }}
               className="hidden rounded-md px-3 py-2 text-sm text-foreground/80 transition-colors hover:bg-accent hover:text-primary sm:block"
             >
               {session ? `Hi, ${firstName}` : "Sign in"}
@@ -122,6 +123,7 @@ export function SiteHeader() {
                   ))}
                   <Link
                     to={session ? "/account" : "/auth"}
+                    search={session ? undefined : { redirect: pathname }}
                     onClick={() => setMenuOpen(false)}
                     className="rounded-lg px-4 py-3.5 text-base text-foreground hover:bg-accent"
                   >

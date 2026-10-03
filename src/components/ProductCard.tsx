@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useCart } from "@/lib/cart";
 import { formatINR } from "@/lib/site";
 import type { Product } from "@/lib/catalog.functions";
+import rangoliImage from "@/assets/hero-rang-sakhi.png";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -18,7 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
         className="relative block aspect-square overflow-hidden bg-muted"
       >
         <img
-          src={product.images[0] ?? "/images/handmade-aasan-combo.jpg"}
+          src={product.images[0] ?? rangoliImage}
           alt={product.name}
           loading="lazy"
           width={512}
@@ -54,7 +55,7 @@ export function ProductCard({ product }: { product: Product }) {
               slug: product.slug,
               name: product.name,
               price: product.price,
-              image: product.images[0] ?? null,
+              image: product.images[0] ?? rangoliImage,
             });
             toast.success("Added to cart", { description: product.name });
           }}

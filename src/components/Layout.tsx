@@ -50,16 +50,17 @@ function Footer() {
                 Rang Sakhi
               </Link>
             </li>
-            <li>
+            {/* Future customer categories can be restored here when they launch. */}
+            {/* <li>
               <Link to="/goan-dresses" className="hover:text-gold">
                 Goan Dresses
               </Link>
-            </li>
-            <li>
+            </li> */}
+            {/* <li>
               <Link to="/blouse-stitching" className="hover:text-gold">
                 Blouse Stitching
               </Link>
-            </li>
+            </li> */}
           </ul>
         </nav>
         <div>

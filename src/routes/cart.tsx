@@ -4,6 +4,7 @@ import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { cartWhatsAppMessage, formatINR, SITE, waLink } from "@/lib/site";
+import rangoliImage from "@/assets/hero-rang-sakhi.png";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -57,7 +58,7 @@ function CartPage() {
               >
                 <Link to="/product/$slug" params={{ slug: item.slug }} className="shrink-0">
                   <img
-                    src={item.image ?? "/images/handmade-aasan-combo.jpg"}
+                    src={item.image ?? rangoliImage}
                     alt={item.name}
                     loading="lazy"
                     width={88}

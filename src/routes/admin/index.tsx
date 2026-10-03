@@ -18,13 +18,15 @@ function AdminDashboard() {
   });
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Welcome back to your store
         </h1>
-        <p className="mt-2 text-muted-foreground">Manage your Rang Sakhi store from here.</p>
+        <p className="mt-1 text-sm text-muted-foreground sm:mt-2 sm:text-base">
+          Manage your Rang Sakhi store from here.
+        </p>
       </div>
 
       {/* Stats Grid */}

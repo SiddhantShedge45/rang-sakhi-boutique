@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -9,15 +10,16 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useCart } from "@/lib/cart";
-import { formatINR, SITE } from "@/lib/site";
-import { placeOrder, verifyPayment } from "@/lib/orders.functions";
+import { formatINR } from "@/lib/site";
+import { placeOrder } from "@/lib/orders.functions";
+import { settingsQueryOptions } from "@/lib/settings.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/checkout")({
   ssr: false,
   beforeLoad: async () => {
     const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) throw redirect({ to: "/auth", search: { redirect: "checkout" } });
+    if (error || !data.user) throw redirect({ to: "/auth", search: { redirect: "/checkout" } });
   },
   head: () => ({
     meta: [
@@ -37,30 +39,13 @@ export const Route = createFileRoute("/checkout")({
   component: CheckoutPage,
 });
 
-declare global {
-  interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
-  }
-}
-
-function loadRazorpay(): Promise<boolean> {
-  return new Promise((resolve) => {
-    if (window.Razorpay) return resolve(true);
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
-}
-
 function CheckoutPage() {
   const navigate = useNavigate();
   const { items, subtotal, delivery, total, clear, hydrated } = useCart();
   const submitOrder = useServerFn(placeOrder);
-  const confirmPayment = useServerFn(verifyPayment);
+  const { data: paymentSettings } = useSuspenseQuery(settingsQueryOptions);
   const [submitting, setSubmitting] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<"cod" | "online">("cod");
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "qr">("cod");
 
   useEffect(() => {
     if (hydrated && items.length === 0 && !submitting) void navigate({ to: "/cart" });
@@ -86,49 +71,8 @@ function CheckoutPage() {
         },
       });
 
-      if (result.paymentMethod === "cod" || !result.razorpay) {
-        clear();
-        void navigate({ to: "/order-success", search: { order: result.orderNumber } });
-        return;
-      }
-
-      const ready = await loadRazorpay();
-      if (!ready || !window.Razorpay)
-        throw new Error("Could not load the payment window. Please try again.");
-
-      const rzp = new window.Razorpay({
-        key: result.razorpay.keyId,
-        amount: result.razorpay.amount,
-        currency: "INR",
-        name: SITE.name,
-        description: `Order ${result.orderNumber}`,
-        order_id: result.razorpay.orderId,
-        prefill: {
-          name: String(form.get("customerName") ?? ""),
-          contact: String(form.get("phone") ?? ""),
-          email: String(form.get("email") ?? ""),
-        },
-        theme: { color: "#7B1E3B" },
-        modal: { ondismiss: () => setSubmitting(false) },
-        handler: async (response: Record<string, string>) => {
-          try {
-            await confirmPayment({
-              data: {
-                orderId: result.orderId,
-                razorpayOrderId: response["razorpay_order_id"] ?? "",
-                razorpayPaymentId: response["razorpay_payment_id"] ?? "",
-                razorpaySignature: response["razorpay_signature"] ?? "",
-              },
-            });
-            clear();
-            void navigate({ to: "/order-success", search: { order: result.orderNumber } });
-          } catch (error) {
-            toast.error(error instanceof Error ? error.message : "Payment verification failed.");
-            setSubmitting(false);
-          }
-        },
-      });
-      rzp.open();
+      clear();
+      void navigate({ to: "/order-success", search: { order: result.orderNumber } });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not place your order.");
       setSubmitting(false);
@@ -221,7 +165,7 @@ function CheckoutPage() {
             <legend className="px-1 font-display text-lg text-primary">Payment Method</legend>
             <RadioGroup
               value={paymentMethod}
-              onValueChange={(value) => setPaymentMethod(value as "cod" | "online")}
+              onValueChange={(value) => setPaymentMethod(value as "cod" | "qr")}
               className="mt-2 space-y-2"
             >
               <div className="flex items-start gap-3 rounded-lg border border-border p-3">
@@ -234,15 +178,40 @@ function CheckoutPage() {
                 </Label>
               </div>
               <div className="flex items-start gap-3 rounded-lg border border-border p-3">
-                <RadioGroupItem value="online" id="pay-online" className="mt-1" />
+                <RadioGroupItem value="qr" id="pay-online" className="mt-1" />
                 <Label htmlFor="pay-online" className="block font-normal">
-                  <span className="block font-semibold">Pay Online (UPI / Card)</span>
+                  <span className="block font-semibold">UPI / Online Payment</span>
                   <span className="block text-sm text-muted-foreground">
-                    Secure payment via Razorpay.
+                    Pay using the UPI details below.
                   </span>
                 </Label>
               </div>
             </RadioGroup>
+            {paymentMethod === "qr" && (
+              <div className="mt-4 rounded-xl border border-gold/40 bg-[#fffaf0] p-4 text-center">
+                <h2 className="font-display text-lg text-primary">Pay using UPI</h2>
+                {paymentSettings.upi_qr_url && paymentSettings.upi_id ? (
+                  <>
+                    <img
+                      src={paymentSettings.upi_qr_url}
+                      alt="UPI payment QR code"
+                      className="mx-auto mt-3 max-h-56 w-auto max-w-full rounded-lg border border-border bg-white p-2"
+                    />
+                    <p className="mt-3 text-sm text-muted-foreground">Scan to pay securely</p>
+                    <p className="mt-1 break-all text-sm font-semibold text-primary">
+                      UPI ID: {paymentSettings.upi_id}
+                    </p>
+                    <p className="mt-3 text-sm text-muted-foreground">
+                      After completing payment, place your order.
+                    </p>
+                  </>
+                ) : (
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    Online payment is currently unavailable. Please choose Cash on Delivery.
+                  </p>
+                )}
+              </div>
+            )}
           </fieldset>
         </div>
 
@@ -278,9 +247,13 @@ function CheckoutPage() {
             type="submit"
             size="lg"
             className="mt-4 w-full"
-            disabled={submitting || items.length === 0}
+            disabled={
+              submitting ||
+              items.length === 0 ||
+              (paymentMethod === "qr" && (!paymentSettings.upi_qr_url || !paymentSettings.upi_id))
+            }
           >
-            {submitting ? "Placing order..." : paymentMethod === "cod" ? "Place Order" : "Pay Now"}
+            {submitting ? "Placing order..." : "Place Order"}
           </Button>
           <Button asChild variant="ghost" size="lg" className="mt-2 w-full">
             <Link to="/cart">Back to cart</Link>

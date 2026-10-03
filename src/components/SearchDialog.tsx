@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { catalogQueryOptions } from "@/lib/catalog.functions";
 import { formatINR } from "@/lib/site";
+import rangoliImage from "@/assets/hero-rang-sakhi.png";
 
 export function SearchDialog({
   open,
@@ -80,7 +81,7 @@ export function SearchDialog({
                   className="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-accent"
                 >
                   <img
-                    src={product.images[0] ?? "/images/handmade-aasan-combo.jpg"}
+                    src={product.images[0] ?? rangoliImage}
                     alt={product.name}
                     loading="lazy"
                     width={56}
