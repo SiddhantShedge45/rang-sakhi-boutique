@@ -69,13 +69,15 @@ function AdminProducts() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Products</h1>
-          <p className="mt-2 text-muted-foreground">Manage your product catalog</p>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Products</h1>
+          <p className="mt-1 text-sm text-muted-foreground sm:mt-2 sm:text-base">
+            Manage your product catalog
+          </p>
         </div>
-        <Link to="/admin/products/new">
-          <Button>
+        <Link to="/admin/products/new" className="w-full sm:w-auto">
+          <Button className="w-full sm:w-auto">
             <Plus className="mr-2 h-4 w-4" />
             Add Product
           </Button>
@@ -101,10 +103,14 @@ function AdminProducts() {
       ) : (
         <>
           <Tabs defaultValue={category} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
+            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-4">
               {categoryTabs.map((tab) => (
                 <TabsTrigger key={tab.value} value={tab.value} asChild>
-                  <Link to="/admin/products" search={{ category: tab.value }}>
+                  <Link
+                    to="/admin/products"
+                    search={{ category: tab.value }}
+                    className="min-h-9 text-xs leading-tight sm:text-sm"
+                  >
                     {tab.label}
                   </Link>
                 </TabsTrigger>

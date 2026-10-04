@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -8,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
+import { adminSupabase } from "@/integrations/supabase/admin-client";
 import { useAuth } from "@/lib/auth";
 
 const searchSchema = z.object({
@@ -39,19 +41,41 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
-  const { session, isAdmin, loading } = useAuth();
+  const { session, loading } = useAuth();
   const [busy, setBusy] = useState(false);
+  const [adminSession, setAdminSession] = useState<Session | null>(null);
+  const [adminLoading, setAdminLoading] = useState(false);
   const isAdminMode = search.mode === "admin";
 
   useEffect(() => {
+    if (!isAdminMode) return;
+    let active = true;
+    setAdminLoading(true);
+    const { data: sub } = adminSupabase.auth.onAuthStateChange((_event, next) => {
+      if (!active) return;
+      setAdminSession(next);
+      setAdminLoading(false);
+    });
+    void adminSupabase.auth.getSession().then(({ data }) => {
+      if (!active) return;
+      setAdminSession(data.session);
+      setAdminLoading(false);
+    });
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
+  }, [isAdminMode]);
+
+  useEffect(() => {
+    if (isAdminMode) {
+      if (adminLoading || !adminSession) return;
+      void navigate({ to: "/admin", replace: true });
+      return;
+    }
     if (loading || !session) return;
-    if (isAdmin) void navigate({ to: "/admin", replace: true });
-    else
-      void navigate({
-        to: search.redirect === "checkout" ? "/checkout" : "/account",
-        replace: true,
-      });
-  }, [loading, session, isAdmin, navigate, search.redirect]);
+    void navigate({ to: getSafeCustomerReturnPath(search.redirect), replace: true });
+  }, [adminLoading, adminSession, isAdminMode, loading, session, navigate, search.redirect]);
 
   async function customerSignIn(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -93,7 +117,7 @@ function AuthPage() {
     const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
     setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await adminSupabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (error) toast.error(error.message);
   }
@@ -143,6 +167,10 @@ function AuthPage() {
             <Link
               to="/auth"
               search={{ mode: "customer" }}
+              onClick={(event) => {
+                event.preventDefault();
+                void navigate({ to: "/auth", search: { mode: "customer" }, replace: true });
+              }}
               className="block text-center text-sm text-muted-foreground underline"
             >
               Customer login
@@ -239,6 +267,17 @@ function AuthPage() {
                 <Button type="submit" size="lg" className="w-full" disabled={busy}>
                   {busy ? "Creating account..." : "Create account"}
                 </Button>
+                <Link
+                  to="/auth"
+                  search={{ mode: "admin" }}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    void navigate({ to: "/auth", search: { mode: "admin" }, replace: true });
+                  }}
+                  className="block text-center text-sm text-muted-foreground underline"
+                >
+                  Admin Login
+                </Link>
               </form>
             </TabsContent>
           </Tabs>
@@ -246,4 +285,10 @@ function AuthPage() {
       </div>
     </Layout>
   );
+}
+
+function getSafeCustomerReturnPath(returnPath: string | undefined): string {
+  if (!returnPath || !returnPath.startsWith("/") || returnPath.startsWith("//")) return "/";
+  if (returnPath.startsWith("/admin") || returnPath.startsWith("/auth")) return "/";
+  return returnPath;
 }

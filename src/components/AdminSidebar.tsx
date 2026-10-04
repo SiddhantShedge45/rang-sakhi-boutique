@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { adminSupabase } from "@/integrations/supabase/admin-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 
@@ -31,7 +31,7 @@ export function AdminSidebar() {
   async function signOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
-    await supabase.auth.signOut();
+    await adminSupabase.auth.signOut();
     void navigate({ to: "/auth", search: { mode: "admin" }, replace: true });
   }
 
@@ -43,8 +43,8 @@ export function AdminSidebar() {
   return (
     <>
       {/* Mobile header with menu toggle */}
-      <div className="sticky top-0 z-40 md:hidden">
-        <div className="flex items-center justify-between border-b border-border bg-primary px-4 py-3">
+      <div className="sticky top-0 z-40 w-full md:hidden">
+        <div className="flex h-14 items-center justify-between border-b border-border bg-primary px-4">
           <Link to="/admin" className="font-display text-lg tracking-wide text-primary-foreground">
             Rang Sakhi
           </Link>
@@ -60,8 +60,15 @@ export function AdminSidebar() {
 
         {/* Mobile drawer */}
         {open && (
-          <nav className="border-b border-border bg-card p-4">
-            <ul className="space-y-2">
+          <>
+            <button
+              type="button"
+              aria-label="Close admin menu"
+              className="fixed inset-0 top-14 z-40 bg-foreground/20"
+              onClick={() => setOpen(false)}
+            />
+            <nav className="absolute inset-x-0 top-full z-50 border-b border-border bg-card p-4 shadow-lg">
+              <ul className="space-y-2">
               {NAV.map((item) => {
                 const active = isActive(item.to, item.exact);
                 return (
@@ -80,28 +87,29 @@ export function AdminSidebar() {
                     </Link>
                   </li>
                 );
-              })}
-            </ul>
-            <div className="mt-4 border-t border-border pt-4">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="w-full justify-start text-sm font-medium text-destructive hover:bg-destructive/10"
-                onClick={() => {
-                  setOpen(false);
-                  void signOut();
-                }}
-              >
-                <LogOut className="mr-2 h-4 w-4" />
-                Logout
-              </Button>
-            </div>
-          </nav>
+                })}
+              </ul>
+              <div className="mt-4 border-t border-border pt-4">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-start text-sm font-medium text-destructive hover:bg-destructive/10"
+                  onClick={() => {
+                    setOpen(false);
+                    void signOut();
+                  }}
+                >
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Logout
+                </Button>
+              </div>
+            </nav>
+          </>
         )}
       </div>
 
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 flex-col border-r border-border bg-card md:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-card md:flex">
         <div className="border-b border-border px-6 py-4">
           <Link to="/admin" className="font-display text-xl tracking-wide text-foreground">
             Rang Sakhi

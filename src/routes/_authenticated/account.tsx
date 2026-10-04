@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -84,6 +84,9 @@ function AccountPage() {
           <div>
             <h1 className="font-display text-2xl text-primary">My Account</h1>
             <p className="mt-1 text-sm text-muted-foreground">{user?.email}</p>
+            <Link to="/admin" className="mt-2 inline-block text-sm text-muted-foreground underline">
+              Admin Login
+            </Link>
           </div>
           <Button variant="outline" size="sm" onClick={handleSignOut}>
             Sign out

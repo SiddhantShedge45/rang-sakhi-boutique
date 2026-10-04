@@ -50,8 +50,10 @@ function AdminOrders() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">Orders</h1>
-        <p className="mt-2 text-muted-foreground">Track and manage all customer orders</p>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Orders</h1>
+        <p className="mt-1 text-sm text-muted-foreground sm:mt-2 sm:text-base">
+          Track and manage all customer orders
+        </p>
       </div>
 
       {orders.length === 0 ? (
@@ -110,7 +112,7 @@ function AdminOrders() {
           </div>
 
           {/* Filters - Mobile */}
-          <div className="md:hidden space-y-3">
+          <div className="space-y-3 md:hidden">
             <div>
               <label className="text-xs font-medium text-muted-foreground uppercase">Order Status</label>
               <div className="mt-2 flex flex-nowrap gap-2 overflow-x-auto pb-2">

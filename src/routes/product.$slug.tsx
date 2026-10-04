@@ -9,6 +9,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { catalogQueryOptions, productQueryOptions } from "@/lib/catalog.functions";
 import { useCart } from "@/lib/cart";
 import { formatINR, productWhatsAppMessage, waLink } from "@/lib/site";
+import rangoliImage from "@/assets/hero-rang-sakhi.png";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ context, params }) => {
@@ -53,7 +54,7 @@ function ProductPage() {
 
   if (!product) return null;
 
-  const images = product.images.length > 0 ? product.images : ["/images/handmade-aasan-combo.jpg"];
+  const images = product.images.length > 0 ? product.images : [rangoliImage];
   const related = catalog.products
     .filter((p) => p.category?.slug === product.category?.slug && p.id !== product.id)
     .slice(0, 4);
