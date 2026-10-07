@@ -205,7 +205,7 @@ function AdminOrders() {
                           {new Date(order.created_at).toLocaleDateString()}
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <Link to={`/admin/orders/${order.id}`}>
+                          <Link to="/admin/orders/$id" params={{ id: order.id }}>
                             <Button variant="ghost" size="sm">
                               <ChevronRight className="h-4 w-4" />
                             </Button>
@@ -249,7 +249,7 @@ function AdminOrders() {
                           </div>
                         </div>
 
-                        <Link to={`/admin/orders/${order.id}`} className="pt-2">
+                        <Link to="/admin/orders/$id" params={{ id: order.id }} className="pt-2">
                           <Button className="w-full" variant="outline">
                             View Details
                           </Button>

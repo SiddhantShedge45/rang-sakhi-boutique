@@ -30,7 +30,7 @@ function OrderDetails() {
 
   const { data } = useSuspenseQuery({
     queryKey: ["admin-order", id],
-    queryFn: () => adminGetOrder({ id }),
+    queryFn: () => adminGetOrder({ data: { id } }),
   });
 
   const [orderStatus, setOrderStatus] = useState(data.order.order_status);
@@ -40,9 +40,11 @@ function OrderDetails() {
     try {
       setIsUpdating(true);
       await adminUpdateOrder({
-        id,
-        orderStatus: orderStatus !== data.order.order_status ? orderStatus : undefined,
-        paymentStatus: paymentStatus !== data.order.payment_status ? paymentStatus : undefined,
+        data: {
+          id,
+          orderStatus: orderStatus !== data.order.order_status ? orderStatus : undefined,
+          paymentStatus: paymentStatus !== data.order.payment_status ? paymentStatus : undefined,
+        },
       });
       toast.success("Order updated successfully");
       await queryClient.invalidateQueries({ queryKey: ["admin-order", id] });
