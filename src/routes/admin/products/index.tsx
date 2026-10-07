@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -34,6 +34,7 @@ export const Route = createFileRoute("/admin/products/")({
 
 function AdminProducts() {
   const { category } = useSearch({ from: Route.id });
+  const queryClient = useQueryClient();
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -54,12 +55,10 @@ function AdminProducts() {
     if (!deleteId) return;
     try {
       setIsDeleting(true);
-      await adminDeleteProduct({ id: deleteId });
-      toast.success("Product deleted successfully");
-      setDeleteId(null);
-      // Invalidate and refetch
-      const { queryClient } = Route.useRouteContext() as any;
+      await adminDeleteProduct({ data: { id: deleteId } });
       await queryClient.invalidateQueries({ queryKey: ["admin-products"] });
+      setDeleteId(null);
+      toast.success("Product deleted successfully");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to delete product");
     } finally {
