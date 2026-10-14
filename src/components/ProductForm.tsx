@@ -200,19 +200,34 @@ export function ProductForm({ categories, initialData, onSubmit, isLoading }: Pr
               <p className="text-xs text-muted-foreground">
                 Take photo, choose from gallery, or select from device
               </p>
-              <label className="mt-4 inline-block">
+              <div className="mt-4 flex flex-wrap justify-center gap-3">
                 <input
                   type="file"
                   multiple
                   accept="image/*"
-                  capture="environment"
                   onChange={handleImageSelect}
+                  id="product-gallery-images"
                   className="hidden"
                 />
-                <Button type="button" variant="outline" asChild className="cursor-pointer">
-                  <span>Select Images</span>
-                </Button>
-              </label>
+                <label htmlFor="product-gallery-images">
+                  <Button type="button" variant="outline" asChild className="cursor-pointer">
+                    <span>Choose from Gallery</span>
+                  </Button>
+                </label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  onChange={handleImageSelect}
+                  id="product-camera-image"
+                  className="hidden"
+                />
+                <label htmlFor="product-camera-image">
+                  <Button type="button" variant="outline" asChild className="cursor-pointer">
+                    <span>Take Photo</span>
+                  </Button>
+                </label>
+              </div>
             </div>
 
             {/* Image Gallery */}
